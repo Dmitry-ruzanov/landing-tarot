@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Расклад Таро: взгляд на ситуацию и совет к действию</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <span class="logo">Таро<span class="logo-accent">-агент</span></span>
+      <nav class="nav">
+        <a href="#how">Как это работает</a>
+        <a href="#formats">Форматы</a>
+        <a href="#order" class="nav-cta">Заказать расклад</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero container">
+      <div class="hero-text">
+        <h1>Расклад Таро:<br>взгляд на ситуацию и совет к действию</h1>
+        <p class="subtitle">Без мистики и обещаний. Структурированный разбор: суть ситуации, скрытый фактор и вектор
+          действий. Результат — сразу после оплаты.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#order">Получить расклад</a>
+          <a class="btn btn-ghost" href="#how">Как это работает</a>
+        </div>
+        <ul class="hero-points">
+          <li>Без переписки и записи — всё на одной странице</li>
+          <li>Никаких подписок и автосписаний — платите только за расклад</li>
+          <li>Ответ за одну-две минуты после оплаты</li>
+          <li>Чек самозанятого приходит автоматически</li>
+        </ul>
+      </div>
+      <figure class="hero-art">
+        <img src="img/hero-cards.jpg" alt="Три карты Таро на тёмно-синем фоне">
+      </figure>
+    </section>
+
+    <section id="how" class="section container">
+      <h2>Как это работает</h2>
+      <ol class="steps">
+        <li class="step"><span class="step-num">1</span>
+          <h3>Вопрос</h3>
+          <p>Вы формулируете ситуацию: работа, отношения, решение.</p>
+        </li>
+        <li class="step"><span class="step-num">2</span>
+          <h3>Оплата</h3>
+          <p>Безопасная оплата через ЮKassa. Чек формируется автоматически.</p>
+        </li>
+        <li class="step"><span class="step-num">3</span>
+          <h3>Генерация</h3>
+          <p>ИИ-агент делает расклад по чёткой структуре из трёх позиций.</p>
+        </li>
+        <li class="step"><span class="step-num">4</span>
+          <h3>Результат</h3>
+          <p>Готовый разбор с конкретным советом к действию — на этой же странице.</p>
+        </li>
+      </ol>
+    </section>
+    <div class="how-image">
+      <img src="img/agent-desk.jpg" alt="ИИ-агент делает расклад Таро">
+    </div>
+    <section id="formats" class="section container">
+      <h2>Форматы и цены</h2>
+      <div class="formats">
+        <article class="price-card">
+          <h3>Три карты</h3>
+          <p class="price">300 ₽</p>
+          <p>Суть ситуации, скрытый фактор, вектор действий. Быстрый взгляд перед решением.</p>
+        </article>
+        <article class="price-card">
+          <h3>Подкова</h3>
+          <p class="price">500 ₽</p>
+          <p>Развёрнутый разбор из семи карт: прошлое, настоящее, перспектива и совет.</p>
+        </article>
+        <article class="price-card">
+          <h3>Кельтский крест</h3>
+          <p class="price">700 ₽</p>
+          <p>Глубокий разбор из десяти карт для сложных вопросов и важных решений.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section container">
+      <h2>Язык карт — коротко</h2>
+      <p class="section-note">Каждая масть отвечает за свою сферу. В трактовке значение карты привязывается именно к
+        вашему вопросу.</p>
+      <div class="suits">
+        <div class="suit">
+          <img src="img/icon-wands.png" alt="Иконка масти Жезлов">
+          <h3>Жезлы</h3>
+          <p>Действие, энергия, темп событий.</p>
+        </div>
+        <div class="suit">
+          <img src="img/icon-cups.png" alt="Иконка масти Кубков">
+          <h3>Кубки</h3>
+          <p>Чувства, отношения, эмоциональный фон.</p>
+        </div>
+        <div class="suit">
+          <img src="img/icon-swords.png" alt="Иконка масти Мечей">
+          <h3>Мечи</h3>
+          <p>Решения, конфликты, ясность ума.</p>
+        </div>
+        <div class="suit">
+          <img src="img/icon-pentacles.png" alt="Иконка масти Пентаклей">
+          <h3>Пентакли</h3>
+          <p>Деньги, ресурсы, практический результат.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="order" class="section container">
+      <h2>Ваш расклад</h2>
+      <form class="order-form" action="/order" method="POST">
+        <div class="tariff-picker">
+          <p class="picker-title">Выберите расклад:</p>
+          <label class="tariff-option">
+            <input type="radio" name="tariff" value="Три карты — 300" checked>
+            <span>Три карты — 300 ₽</span>
+          </label>
+          <label class="tariff-option">
+            <input type="radio" name="tariff" value="Подкова — 500">
+            <span>Подкова — 500 ₽</span>
+          </label>
+          <label class="tariff-option">
+            <input type="radio" name="tariff" value="Кельтский крест — 700">
+            <span>Кельтский крест — 700 ₽</span>
+          </label>
+        </div>
+        <label for="question">Ваш вопрос — чем конкретнее, тем точнее трактовка</label>
+        <textarea id="question" name="question" rows="4" required
+          placeholder="Например: «Стоит ли брать заказ на лендинг за 15 тысяч при дедлайне 3 дня?»"></textarea>
+        <div class="order-meta">
+          <span class="order-format">Формат: Три карты · 300 ₽</span>
+          <button type="submit" class="btn btn-primary">Оплатить и получить расклад</button>
+        </div>
+        <p class="order-note">Оплата проходит на защищённой странице ЮKassa. После оплаты вы автоматически вернётесь на
+          страницу с раскладом.</p>
+      </form>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p>Работаю как самозанятый, чек предоставляется.</p>
+      <p>Расклад — взгляд на ситуацию, а не предсказание. Решение всегда за вами.</p>
+    </div>
+  </footer>
+
+  <script>
+    // Мягкое появление блоков при прокрутке. Класс reveal добавляет сам скрипт:
+    // если он не запустится, содержимое останется видимым.
+    (function () {
+      const items = document.querySelectorAll('.section, .hero');
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      const io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); }
+        });
+      }, { threshold: 0.08 });
+      items.forEach(function (i) { i.classList.add('reveal'); io.observe(i); });
+    })();
+  </script>
+  <script>
+  const formatLabel = document.querySelector('.order-format');
+  const tariffRadios = document.querySelectorAll('input[name="tariff"]');
+
+  tariffRadios.forEach(function (radio) {
+    radio.addEventListener('change', function () {
+      formatLabel.textContent = 'Формат: ' + this.value + ' ₽';
+    });
+  });
+</script>
+</body>
+
+</html>

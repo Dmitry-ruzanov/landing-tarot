@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ваш расклад</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="container topbar-inner">
+    <span class="logo">Таро<span class="logo-accent">-агент</span></span>
+    <nav class="nav">
+      <a href="/">На главную</a>
+    </nav>
+  </div>
+</header>
+
+<main class="container result-page">
+  <figure class="result-art">
+    <img src="img/card-backs.jpg" alt="Карты в ожидании расклада">
+  </figure>
+  <h2 id="status-title">Ваш расклад готовится…</h2>
+  <div id="status-msg" class="status-badge">Проверяем оплату и формируем разбор. Обычно это занимает одну-две минуты.</div>
+  <div id="layout-content"></div>
+</main>
+
+<script>
+const params = new URLSearchParams(window.location.search);
+const orderId = params.get("order");
+const q = params.get("q") || "";
+
+// URL функции, которая проверяет оплату и возвращает расклад.
+// Заменить после деплоя функции в Yandex Cloud Functions:
+const RESULT_URL = "https://functions.yandexcloud.net/ЗДЕСЬ-ИДЕНТИФИКАТОР-ФУНКЦИИ";
+
+const titleEl = document.getElementById("status-title");
+const msgEl = document.getElementById("status-msg");
+const contentEl = document.getElementById("layout-content");
+
+function setStatus(text, color) {
+  msgEl.textContent = text;
+  if (color) msgEl.style.color = color;
+}
+
+async function loadLayout() {
+  if (!orderId) {
+    titleEl.textContent = "Заказ не найден";
+    setStatus("Вернитесь на страницу заказа и оформите расклад заново.", "#d9534f");
+    return;
+  }
+  try {
+    const res = await fetch(RESULT_URL + "?order=" + encodeURIComponent(orderId) + "&q=" + encodeURIComponent(q));
+    const data = await res.json();
+
+    if (data.status === "paid") {
+      titleEl.textContent = "Ваш расклад готов";
+      setStatus("Оплата подтверждена. Разбор ниже.", "#27ae60");
+      contentEl.innerHTML = data.layout; // разметка расклада формируется на нашем сервере
+    } else if (data.status === "pending") {
+      const refresh = document.createElement("button");
+      refresh.className = "btn btn-ghost";
+      refresh.textContent = "Обновить статус";
+      refresh.addEventListener("click", function () { window.location.reload(); });
+      contentEl.replaceChildren(refresh);
+    } else {
+      titleEl.textContent = "Оплата не найдена";
+      setStatus("Если вы только что оплатили — обновите страницу через минуту. Если проблема остаётся, напишите владельцу страницы.", "#d9534f");
+    }
+  } catch (e) {
+    setStatus("Техническая ошибка. Попробуйте обновить страницу позже.", "#d9534f");
+  }
+}
+
+loadLayout();
+</script>
+</body>
+</html>
