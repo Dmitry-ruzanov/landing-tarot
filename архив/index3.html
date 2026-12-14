@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Расклад Таро: взгляд на ситуацию и совет к действию</title>
+<meta name="description" content="Без мистики и обещаний. Структурированный разбор: суть ситуации, скрытый фактор и вектор действий. Результат — сразу после оплаты.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,500;0,600;0,700&family=PT+Sans:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #150c26;
+  --bg-soft: #1d1233;
+  --card: #221540;
+  --accent: #d4a843;
+  --accent-hover: #e6bc5c;
+  --text: #f3ecdd;
+  --muted: #b8a9d9;
+  --line: rgba(212, 168, 67, .35);
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: "PT Sans", Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+}
+h1, h2, h3 {
+  font-family: "Cormorant", Georgia, serif;
+  color: var(--accent);
+  font-weight: 600;
+  line-height: 1.2;
+}
+h2 { font-size: clamp(24px, 3.5vw, 30px); margin-bottom: 22px; }
+h3 { font-size: 21px; margin-bottom: 8px; }
+.wrap { max-width: 1000px; margin: 0 auto; padding: 0 20px; }
+section { padding: 64px 0; }
+a { color: var(--accent); }
+
+/* ---------- header ---------- */
+header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: rgba(21, 12, 38, .88);
+  backdrop-filter: blur(6px);
+  border-bottom: 1px solid var(--line);
+}
+.header-in {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px 20px;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+.brand {
+  font-family: "Cormorant", Georgia, serif;
+  font-size: 21px;
+  font-weight: 700;
+  color: var(--accent);
+  text-decoration: none;
+}
+nav { display: flex; gap: 22px; flex-wrap: wrap; }
+nav a {
+  color: var(--text);
+  text-decoration: none;
+  font-size: 16px;
+  transition: color .2s;
+}
+nav a:hover { color: var(--accent); }
+
+/* ---------- hero ---------- */
+.visually-hidden {
+  position: absolute;
+  width: 1px; height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+.hero {
+  min-height: 92vh;
+  background:
+    linear-gradient(180deg, rgba(21,12,38,.25) 0%, rgba(21,12,38,0) 35%, rgba(21,12,38,.55) 70%, var(--bg) 97%),
+    url("img/hero-tarot.png") center / cover no-repeat,
+    radial-gradient(circle at 50% 30%, #3b2560 0%, var(--bg) 70%);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  text-align: center;
+  padding: 24px 20px 72px;
+}
+.hero-sub {
+  max-width: 540px;
+  font-size: 17px;
+  margin-bottom: 24px;
+  text-shadow: 0 2px 8px rgba(0,0,0,.6);
+}
+.hero-btns { display: flex; gap: 16px; flex-wrap: wrap; justify-content: center; }
+.btn {
+  display: inline-block;
+  background: var(--accent);
+  color: #1a0f2e;
+  font-weight: 700;
+  font-size: 16px;
+  padding: 12px 30px;
+  border-radius: 28px;
+  text-decoration: none;
+  border: none;
+  cursor: pointer;
+  transition: transform .2s, box-shadow .2s, background .2s;
+}
+.btn:hover {
+  background: var(--accent-hover);
+  transform: translateY(-3px);
+  box-shadow: 0 8px 24px rgba(212, 168, 67, .4);
+}
+.btn:focus-visible, a:focus-visible, select:focus-visible, textarea:focus-visible {
+  outline: 2px solid var(--accent-hover);
+  outline-offset: 3px;
+}
+.btn-ghost {
+  background: transparent;
+  color: var(--text);
+  border: 1px solid var(--line);
+}
+.btn-ghost:hover { background: rgba(212,168,67,.1); box-shadow: none; color: var(--accent); }
+
+/* ---------- bullets ---------- */
+.features { display: grid; gap: 14px; max-width: 720px; margin: 0 auto; }
+.features li {
+  list-style: none;
+  padding: 14px 18px 14px 48px;
+  position: relative;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+.features li::before {
+  content: "✦";
+  position: absolute;
+  left: 20px;
+  top: 14px;
+  color: var(--accent);
+}
+
+/* ---------- how ---------- */
+.steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+.step { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 20px 18px; }
+.step-num {
+  font-family: "Cormorant", Georgia, serif;
+  font-size: 32px;
+  color: var(--accent);
+  font-weight: 700;
+  line-height: 1;
+  margin-bottom: 10px;
+}
+.step p { color: var(--muted); font-size: 16px; }
+
+/* ---------- formats ---------- */
+.cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 22px 20px;
+  transition: transform .3s, box-shadow .3s;
+}
+.card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 10px 30px rgba(212, 168, 67, .25);
+}
+.price {
+  font-family: "Cormorant", Georgia, serif;
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--accent);
+  margin: 6px 0 10px;
+}
+.card p { color: var(--muted); font-size: 16px; }
+
+/* ---------- suits ---------- */
+.suits { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+.suit {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 22px 20px;
+  text-align: center;
+}
+.suit-ico { font-size: 28px; margin-bottom: 8px; }
+.suit p { color: var(--muted); font-size: 15px; }
+
+/* ---------- order ---------- */
+.order-box {
+  max-width: 640px;
+  margin: 0 auto;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 32px 28px;
+}
+label { display: block; margin: 18px 0 8px; font-weight: 700; }
+select, textarea {
+  width: 100%;
+  background: var(--bg-soft);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  color: var(--text);
+  font-family: inherit;
+  font-size: 16px;
+  padding: 12px 14px;
+}
+textarea { min-height: 110px; resize: vertical; }
+.summary { margin-top: 14px; color: var(--muted); font-size: 16px; }
+.summary b { color: var(--accent); }
+.order-note {
+  margin-top: 14px;
+  font-size: 15px;
+  color: var(--muted);
+}
+.pay-msg {
+  margin-top: 12px;
+  font-size: 15px;
+  color: var(--accent);
+  min-height: 1.4em;
+}
+
+/* ---------- footer ---------- */
+footer {
+  border-top: 1px solid var(--line);
+  padding: 32px 20px 40px;
+  text-align: center;
+  color: var(--muted);
+  font-size: 15px;
+}
+footer p + p { margin-top: 8px; }
+
+/* ---------- reveal ---------- */
+.js .reveal { opacity: 0; transform: translateY(24px); transition: opacity .6s, transform .6s; }
+.js .reveal.show { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+  .js .reveal { opacity: 1; transform: none; }
+}
+
+/* ---------- mobile ---------- */
+@media (max-width: 820px) {
+  .steps { grid-template-columns: repeat(2, 1fr); }
+  .cards { grid-template-columns: 1fr; }
+  .suits { grid-template-columns: repeat(2, 1fr); }
+  section { padding: 48px 0; }
+}
+@media (max-width: 520px) {
+  .steps, .suits { grid-template-columns: 1fr; }
+  .header-in { flex-direction: column; gap: 8px; }
+  .hero { min-height: 88vh; }
+  .hero-sub { font-size: 16px; }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-in">
+    <a class="brand" href="#top">Таро-агент</a>
+    <nav>
+      <a href="#how">Как это работает</a>
+      <a href="#formats">Форматы</a>
+      <a href="#order">Заказать расклад</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero">
+    <h1 class="visually-hidden">Расклад Таро: взгляд на ситуацию и совет к действию</h1>
+    <p class="hero-sub">Без мистики и обещаний. Структурированный разбор: суть ситуации, скрытый фактор и вектор действий. Результат — сразу после оплаты.</p>
+    <div class="hero-btns">
+      <a class="btn" href="#order">Получить расклад</a>
+      <a class="btn btn-ghost" href="#how">Как это работает</a>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <ul class="features">
+        <li class="reveal">Не надо записываться и ждать ответа — расклад индивидуальный, генерируется моментально</li>
+        <li class="reveal">Это не постановка. Карты ложатся так, как лягут — в момент оплаты</li>
+        <li class="reveal">Никаких подписок и автосписаний — платите только за расклад</li>
+        <li class="reveal">Чек приходит автоматически</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="how">
+    <div class="wrap">
+      <h2 class="reveal">Как это работает</h2>
+      <div class="steps">
+        <div class="step reveal">
+          <div class="step-num">1</div>
+          <h3>Вопрос</h3>
+          <p>Вы формулируете ситуацию: работа, отношения, решение.</p>
+        </div>
+        <div class="step reveal">
+          <div class="step-num">2</div>
+          <h3>Оплата</h3>
+          <p>Безопасная оплата через ЮKassa. Чек формируется автоматически.</p>
+        </div>
+        <div class="step reveal">
+          <div class="step-num">3</div>
+          <h3>Генерация</h3>
+          <p>ИИ-агент делает расклад по чёткой структуре из трёх позиций.</p>
+        </div>
+        <div class="step reveal">
+          <div class="step-num">4</div>
+          <h3>Результат</h3>
+          <p>Готовый разбор с конкретным советом к действию — на этой же странице.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="formats">
+    <div class="wrap">
+      <h2 class="reveal">Форматы и цены</h2>
+      <div class="cards">
+        <div class="card reveal">
+          <h3>Три карты</h3>
+          <div class="price">300 ₽</div>
+          <p>Суть ситуации, скрытый фактор, вектор действий. Быстрый взгляд перед решением.</p>
+        </div>
+        <div class="card reveal">
+          <h3>Подкова</h3>
+          <div class="price">500 ₽</div>
+          <p>Развёрнутый разбор из семи карт: прошлое, настоящее, перспектива и совет.</p>
+        </div>
+        <div class="card reveal">
+          <h3>Кельтский крест</h3>
+          <div class="price">700 ₽</div>
+          <p>Глубокий разбор из десяти карт для сложных вопросов и важных решений.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2 class="reveal">Язык карт — коротко</h2>
+      <p class="reveal" style="color: var(--muted); max-width: 680px; margin-bottom: 28px;">Каждая масть отвечает за свою сферу. В трактовке значение карты привязывается именно к вашему вопросу.</p>
+      <div class="suits">
+        <div class="suit reveal">
+          <div class="suit-ico" aria-hidden="true">
+            <svg width="36" height="36" viewBox="0 0 36 36" fill="none"><rect x="14" y="4" width="8" height="24" rx="4" fill="#d4a843"/><path d="M18 28v4" stroke="#d4a843" stroke-width="3" stroke-linecap="round"/></svg>
+          </div>
+          <h3>Жезлы</h3>
+          <p>Действие, энергия, темп событий.</p>
+        </div>
+        <div class="suit reveal">
+          <div class="suit-ico" aria-hidden="true">
+            <svg width="36" height="36" viewBox="0 0 36 36" fill="none"><path d="M18 30C11 26 7 21 7 15.5C7 11.4 10.1 8 14 8c1.6 0 3 .6 4 1.7C19 8.6 20.4 8 22 8c3.9 0 7 3.4 7 7.5C29 21 25 26 18 30Z" fill="#d4a843"/></svg>
+          </div>
+          <h3>Кубки</h3>
+          <p>Чувства, отношения, эмоциональный фон.</p>
+        </div>
+        <div class="suit reveal">
+          <div class="suit-ico" aria-hidden="true">
+            <svg width="36" height="36" viewBox="0 0 36 36" fill="none"><path d="M10 4h16l-6 12 6 16H10l6-16L10 4Z" fill="#d4a843"/></svg>
+          </div>
+          <h3>Мечи</h3>
+          <p>Решения, конфликты, ясность ума.</p>
+        </div>
+        <div class="suit reveal">
+          <div class="suit-ico" aria-hidden="true">
+            <svg width="36" height="36" viewBox="0 0 36 36" fill="none"><circle cx="18" cy="18" r="13" stroke="#d4a843" stroke-width="3"/><path d="M18 11l2 4.5H25l-3.7 3 1.4 4.5-4.7-2.7-4.7 2.7 1.4-4.5-3.7-3h5L18 11Z" fill="#d4a843"/></svg>
+          </div>
+          <h3>Пентакли</h3>
+          <p>Деньги, ресурсы, практический результат.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="order">
+    <div class="wrap">
+      <h2 class="reveal">Ваш расклад</h2>
+      <form class="order-box reveal" id="order-form">
+        <label for="spread">Выберите расклад:</label>
+        <select id="spread" name="spread">
+          <option value="Три карты" data-price="300 ₽">Три карты — 300 ₽</option>
+          <option value="Подкова" data-price="500 ₽">Подкова — 500 ₽</option>
+          <option value="Кельтский крест" data-price="700 ₽">Кельтский крест — 700 ₽</option>
+        </select>
+
+        <label for="question">Ваш вопрос — чем конкретнее, тем точнее трактовка</label>
+        <textarea id="question" name="question" placeholder="Например: стоит ли менять работу в ближайшие месяцы?"></textarea>
+
+        <p class="summary">Формат: <b id="summary">Три карты · 300 ₽</b></p>
+
+        <button type="submit" class="btn" style="margin-top: 20px;">Оплатить и получить расклад</button>
+        <p class="pay-msg" id="pay-msg"></p>
+        <p class="order-note">Оплата проходит на защищённой странице ЮKassa. После оплаты вы автоматически вернётесь на страницу с раскладом.</p>
+      </form>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <p>Работаю как самозанятый, чек предоставляется.</p>
+  <p>Расклад — взгляд на ситуацию, а не предсказание. Решение всегда за вами.</p>
+</footer>
+
+<script>
+document.documentElement.classList.add('js');
+
+/* плавное появление блоков */
+const io = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('show'); io.unobserve(e.target); } });
+}, { threshold: .15 });
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+/* пересчёт строки формата */
+const spread = document.getElementById('spread');
+const summary = document.getElementById('summary');
+spread.addEventListener('change', () => {
+  summary.textContent = spread.value + ' · ' + spread.selectedOptions[0].dataset.price;
+});
+
+/* оплата пока не подключена — честно сообщаем */
+const form = document.getElementById('order-form');
+const payMsg = document.getElementById('pay-msg');
+form.addEventListener('submit', e => {
+  e.preventDefault();
+  payMsg.textContent = 'Оплата через ЮKassa ещё подключается — кнопка пока тестовая.';
+});
+</script>
+
+</body>
+</html>

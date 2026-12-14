@@ -3,76 +3,119 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ваш расклад</title>
-<link rel="stylesheet" href="style.css">
+<title>Ваш расклад — Таро-агент</title>
+<style>
+:root{--bg:#150c26;--panel:#20143a;--panel2:#1a0f30;--line:rgba(233,220,255,.14);--text:#f2ecff;--muted:#b3a7cf;--accent:#d9a84e;--accent-dark:#b8873a;--gold-soft:rgba(217,168,78,.35)}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:-apple-system,"Segoe UI",Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
+.wrap{max-width:960px;margin:0 auto;padding:0 20px}
+header{background:#100920;border-bottom:1px solid var(--line)}
+.nav-row{display:flex;justify-content:space-between;align-items:center;padding:18px 0;flex-wrap:wrap;gap:12px}
+.logo{font-family:Georgia,serif;color:var(--accent);font-size:22px;text-decoration:none}
+nav{display:flex;gap:22px;flex-wrap:wrap}
+nav a{color:var(--text);text-decoration:none;font-size:16px;transition:color .2s}
+nav a:hover{color:var(--accent)}
+main{padding:40px 0 60px}
+h1,h2{font-family:Georgia,serif;font-weight:400}
+h1{font-size:34px;letter-spacing:.06em;text-transform:uppercase;text-align:center;margin-bottom:10px}
+h2{font-size:24px;color:var(--accent);margin-bottom:14px}
+.sub{color:var(--muted);text-align:center;max-width:560px;margin:0 auto 30px}
+.btn{display:inline-block;padding:14px 28px;border-radius:8px;text-decoration:none;font-weight:700;font-size:1rem;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.btn-gold{background:var(--accent);color:#241505}
+.btn-gold:hover{background:#e6b95e}
+.btn-ghost{border:1px solid var(--gold-soft);color:var(--text)}
+.btn-ghost:hover{border-color:var(--accent);color:var(--accent)}
+.status{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px 24px;margin-bottom:34px;display:flex;gap:16px;align-items:flex-start}
+.status svg{flex:none;margin-top:2px}
+.status p{color:var(--muted)}
+.status strong{color:var(--text)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;margin-bottom:30px}
+.slot{position:relative;min-height:290px}
+.tcard{background:linear-gradient(160deg,#2b1b4d,#1a0f30);border:1px solid var(--gold-soft);border-radius:12px;padding:22px 20px;height:100%;display:flex;flex-direction:column;gap:10px}
+.tcard .pos{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+.tcard .name{font-family:Georgia,serif;font-size:20px}
+.tcard .txt{color:var(--muted);font-size:.95rem}
+.cardback{position:absolute;inset:0;background:linear-gradient(160deg,#241541,#150c26);border:1px solid var(--line);border-radius:12px;display:flex;align-items:center;justify-content:center;filter:blur(1px)}
+.lock-overlay{position:absolute;inset:0;border:1px dashed var(--gold-soft);border-radius:12px;background:rgba(21,12,38,.72);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;padding:20px;font-size:.92rem;color:var(--muted)}
+.lock-overlay .big{color:var(--text);font-weight:700}
+.reading{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:26px 28px;margin-bottom:20px}
+.reading h2{margin-bottom:10px}
+.reading p{color:var(--muted)}
+.reading p + p{margin-top:12px}
+.verdict{background:linear-gradient(160deg,#2b1b4d,#1a0f30);border:1px solid var(--gold-soft);border-radius:16px;padding:26px 28px}
+.verdict h2{margin-bottom:10px}
+.verdict p{font-size:1.05rem}
+.cta{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:30px;text-align:center;margin-top:34px}
+.cta p{color:var(--muted);font-size:.92rem;margin-top:14px}
+.actions{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+footer{border-top:1px solid var(--line);padding:24px 0;color:var(--muted);font-size:.9rem;text-align:center}
+footer p + p{margin-top:6px}
+@media (max-width:640px){h1{font-size:26px}.nav-row{justify-content:center}.cards{grid-template-columns:1fr}}
+</style>
 </head>
 <body>
-<header class="topbar">
-  <div class="container topbar-inner">
-    <span class="logo">Таро<span class="logo-accent">-агент</span></span>
-    <nav class="nav">
-      <a href="/">На главную</a>
-    </nav>
-  </div>
-</header>
+<header><div class="wrap nav-row">
+<a class="logo" href="index.html">Таро-агент</a>
+<nav><a href="index.html">На главную</a></nav>
+</div></header>
+<main><div class="wrap">
 
-<main class="container result-page">
-  <figure class="result-art">
-    <img src="img/card-backs.jpg" alt="Карты в ожидании расклада">
-  </figure>
-  <h2 id="status-title">Ваш расклад готовится…</h2>
-  <div id="status-msg" class="status-badge">Проверяем оплату и формируем разбор. Обычно это занимает одну-две минуты.</div>
-  <div id="layout-content"></div>
-</main>
+<h1>Ваш расклад</h1>
+<p class="sub">Формат: Три карты · Пример наполнения. После подключения агента расклад генерируется по вашему вопросу</p>
 
-<script>
-const params = new URLSearchParams(window.location.search);
-const orderId = params.get("order");
-const q = params.get("q") || "";
+<div class="cards">
 
-// URL функции, которая проверяет оплату и возвращает расклад.
-// Заменить после деплоя функции в Yandex Cloud Functions:
-const RESULT_URL = "https://functions.yandexcloud.net/ЗДЕСЬ-ИДЕНТИФИКАТОР-ФУНКЦИИ";
+<div class="slot">
+<div class="tcard">
+<span class="pos">Суть ситуации</span>
+<span class="name">Семёрка Жезлов</span>
+<p class="txt">Оборона занятых позиций: силы есть, но уходят на удержание.</p>
+</div>
+</div>
 
-const titleEl = document.getElementById("status-title");
-const msgEl = document.getElementById("status-msg");
-const contentEl = document.getElementById("layout-content");
+<div class="slot">
+<div class="tcard">
+<span class="pos">Скрытый фактор</span>
+<span class="name">Королева Кубков</span>
+<p class="txt">Решение подсказывает чувство, а не расчёт — и в этом риск.</p>
+</div>
+</div>
 
-function setStatus(text, color) {
-  msgEl.textContent = text;
-  if (color) msgEl.style.color = color;
-}
+<div class="slot">
+<div class="tcard">
+<span class="pos">Вектор действий</span>
+<span class="name">Десятка Пентаклей</span>
+<p class="txt">Ставка на долгий результат, а не на быструю выгоду.</p>
+</div>
+</div>
 
-async function loadLayout() {
-  if (!orderId) {
-    titleEl.textContent = "Заказ не найден";
-    setStatus("Вернитесь на страницу заказа и оформите расклад заново.", "#d9534f");
-    return;
-  }
-  try {
-    const res = await fetch(RESULT_URL + "?order=" + encodeURIComponent(orderId) + "&q=" + encodeURIComponent(q));
-    const data = await res.json();
+</div>
 
-    if (data.status === "paid") {
-      titleEl.textContent = "Ваш расклад готов";
-      setStatus("Оплата подтверждена. Разбор ниже.", "#27ae60");
-      contentEl.innerHTML = data.layout; // разметка расклада формируется на нашем сервере
-    } else if (data.status === "pending") {
-      const refresh = document.createElement("button");
-      refresh.className = "btn btn-ghost";
-      refresh.textContent = "Обновить статус";
-      refresh.addEventListener("click", function () { window.location.reload(); });
-      contentEl.replaceChildren(refresh);
-    } else {
-      titleEl.textContent = "Оплата не найдена";
-      setStatus("Если вы только что оплатили — обновите страницу через минуту. Если проблема остаётся, напишите владельцу страницы.", "#d9534f");
-    }
-  } catch (e) {
-    setStatus("Техническая ошибка. Попробуйте обновить страницу позже.", "#d9534f");
-  }
-}
+<div class="reading">
+<h2>Суть ситуации</h2>
+<p>Сейчас вы держите позицию, которая отвоёвана ранее, и стараетесь её не потерять. Внешнего давления меньше, чем кажется, — основные силы уходят на поддержание контроля, а не на движение вперёд.</p>
+</div>
 
-loadLayout();
-</script>
+<div class="reading">
+<h2>Скрытый фактор</h2>
+<p>За аргументами «разумно и вовремя» стоит эмоциональная привязанность к уже вложенному. Именно она мешает взглянуть на вопрос со стороны — Королева Кубков указывает, что решение стоит проверять не только сердцем.</p>
+</div>
+
+<div class="reading">
+<h2>Вектор действий</h2>
+<p>Десятка Пентаклей советует смотреть дальше ближайшего выигрыша: любое решение оценивайте по тому, что оно даст через несколько месяцев. Это тот случай, когда медленный, но устойчивый шаг лучше резкого рывка.</p>
+</div>
+
+<div class="verdict">
+<h2>Итоговый совет</h2>
+<p>Прежде чем действовать, выпишите на лист, что именно вы защищаете и чего это стоит. Если цена удержания выше цены нового шага — шагайте. Решение за вами, карты лишь показывают расклад сил.</p>
+</div>
+
+</div></main>
+<footer><div class="wrap">
+<p>Демо-проект: пример показывает формат работы ИИ-агента на основе классической системы Уэйта.</p>
+<p>Работаю как самозанятый, чек предоставляется.</p>
+<p>Расклад — взгляд на ситуацию, а не предсказание. Решение всегда за вами.</p>
+</div></footer>
 </body>
 </html>
