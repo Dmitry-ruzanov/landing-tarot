@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Расклад Таро: взгляд на ситуацию и совет к действию</title>
+<style>
+:root{--bg:#211226;--bg2:#2a1a35;--gold:#d9b45b;--gold2:#e8c97a;--text:#f0e6d2;--muted:#cfc4b0}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:Georgia,'Times New Roman',serif;line-height:1.6}
+section{scroll-margin-top:110px;padding:70px 0}
+.wrap{max-width:960px;margin:0 auto;padding:0 20px}
+
+/* — Шапка — */
+header{position:sticky;top:0;z-index:50;background:#1a0d20;border-bottom:1px solid rgba(217,180,91,.25)}
+.header-in{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 20px;max-width:1200px;margin:0 auto}
+.logo{color:var(--gold);font-size:22px;text-decoration:none}
+nav{display:flex;gap:22px;flex-wrap:wrap;justify-content:center}
+nav a{color:var(--text);text-decoration:none;font-family:Arial,sans-serif;font-size:15px}
+nav a:hover{color:var(--gold2)}
+
+/* — Хиро — */
+.hero{position:relative;min-height:87vh;display:flex;align-items:center;justify-content:center;text-align:center;background:url('images/hero-tarot.png') center/cover no-repeat}
+.hero::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(21,12,38,.72),rgba(21,12,38,.88))}
+.hero .wrap{position:relative;z-index:2;width:100%;padding:110px 20px}
+.hero h1{font-size:clamp(40px,7vw,72px);color:var(--gold);letter-spacing:2px}
+.hero p{max-width:620px;margin:14px auto 0;font-size:19px}
+.cta-row{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-block;padding:14px 32px;border-radius:10px;border:2px solid var(--gold);text-decoration:none;font-weight:bold;font-size:17px;cursor:pointer}
+.btn-solid{background:var(--gold);color:#2a1a05}
+.btn-solid:hover{background:var(--gold2)}
+.btn-ghost{background:rgba(21,12,38,.4);color:var(--gold)}
+.btn-ghost:hover{background:rgba(21,12,38,.65)}
+
+/* — Заголовки секций — */
+h2{color:var(--gold);text-align:center;font-size:clamp(26px,4vw,36px);margin-bottom:10px}
+.sec-sub{text-align:center;color:var(--muted);max-width:640px;margin:0 auto 36px}
+
+/* — Как это работает — */
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:20px}
+.step{background:var(--bg2);border:1px solid rgba(217,180,91,.3);border-radius:12px;padding:22px;text-align:center}
+.step-num{color:var(--gold);font-size:14px;letter-spacing:1px}
+.step h3{color:var(--gold2);margin:6px 0 8px;font-size:20px}
+.step p{font-size:15px;color:var(--muted)}
+
+/* — Форматы — */
+.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
+.plan{background:var(--bg2);border:1px solid rgba(217,180,91,.3);border-radius:12px;padding:24px;text-align:center}
+.plan h3{color:var(--gold2);font-size:21px}
+.plan .price{color:var(--gold);font-size:30px;font-weight:bold;margin:8px 0 10px}
+.plan p{font-size:15px;color:var(--muted)}
+
+/* — Пример — */
+.demo{background:var(--bg2);border:1px solid rgba(217,180,91,.3);border-radius:12px;padding:24px;text-align:center}
+.demo-note{color:var(--muted);font-size:14px;margin-top:14px}
+
+/* — Язык карт — */
+.suits{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px}
+.suit{background:var(--bg2);border:1px solid rgba(217,180,91,.3);border-radius:12px;padding:20px;text-align:center}
+.suit .icon{font-size:30px}
+.suit h3{color:var(--gold2);margin:8px 0 6px;font-size:19px}
+.suit p{font-size:14px;color:var(--muted)}
+
+/* — Форма — */
+.form{max-width:560px;margin:0 auto;display:grid;gap:14px}
+.form label{font-size:15px;color:var(--gold2)}
+.form input,.form textarea,.form select{width:100%;padding:12px 14px;background:#2a1a35;border:1px solid rgba(217,180,91,.45);border-radius:8px;color:var(--text);font:inherit;font-size:16px}
+.form input::placeholder,.form textarea::placeholder{color:rgba(240,230,210,.55)}
+/* Правка: опции списка — обычный непрозрачный текст, все выбираются */
+.form select option{background:#2a1a35;color:#f0e6d2}
+.form .btn{justify-self:center;margin-top:6px}
+.form-note{text-align:center;color:var(--muted);font-size:13px}
+
+/* — Подвал — */
+footer{border-top:1px solid rgba(217,180,91,.25);padding:26px 20px;text-align:center;color:var(--muted);font-size:14px}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-in">
+    <a class="logo" href="#top">Таро-агент</a>
+    <nav>
+      <a href="#how">Как это работает</a>
+      <a href="#formats">Форматы</a>
+      <a href="#example">Пример</a>
+      <a href="#order">Получить расклад</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero" style="padding:0">
+    <div class="wrap">
+      <h1>РАСКЛАД ТАРО</h1>
+      <p>Без мистики и обещаний. Структурированный разбор: суть ситуации, скрытый фактор и вектор действий. Результат — сразу после оплаты.</p>
+      <div class="cta-row">
+        <a class="btn btn-ghost" href="#order">Получить расклад</a>
+        <a class="btn btn-ghost" href="#how">Как это работает</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="how">
+    <div class="wrap">
+      <h2>Как это работает</h2>
+      <div class="steps">
+        <div class="step"><div class="step-num">1</div><h3>Вопрос</h3><p>Формулируете ситуацию и выбираете формат расклада в форме ниже.</p></div>
+        <div class="step"><div class="step-num">2</div><h3>Оплата</h3><p>Оплачиваете выбранный формат — от 300 ₽. Без подписок и скрытых платежей.</p></div>
+        <div class="step"><div class="step-num">3</div><h3>Генерация</h3><p>ИИ-агент делает расклад по чёткой структуре из трёх позиций.</p></div>
+        <div class="step"><div class="step-num">4</div><h3>Результат</h3><p>Готовый разбор с конкретным советом к действию — на этой же странице.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="formats">
+    <div class="wrap">
+      <h2>Форматы</h2>
+      <div class="plans">
+        <div class="plan"><h3>Три карты</h3><div class="price">300 ₽</div><p>Суть ситуации, скрытый фактор и вектор действий. Быстрый взгляд на вопрос.</p></div>
+        <div class="plan"><h3>Подкова</h3><div class="price">500 ₽</div><p>Семь позиций: прошлое, настоящее, препятствия, окружение, советы и перспективы.</p></div>
+        <div class="plan"><h3>Кельтский крест</h3><div class="price">700 ₽</div><p>Десять позиций. Глубокий разбор: корни ситуации, динамика и итог развития.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="example">
+    <div class="wrap">
+      <h2>Пример расклада</h2>
+      <p class="sec-sub">Посмотрите, как выглядит готовый разбор: структура, тона карт, формулировки. Это демо — настоящий расклад агент составляет по вашему вопросу.</p>
+      <div class="demo">
+        <div class="cta-row">
+          <a class="btn btn-ghost" href="#order">Демо-предпросмотр</a>
+          <a class="btn btn-ghost" href="#order">Пример результата</a>
+        </div>
+        <p class="demo-note">Демо-предпросмотр: первая карта открыта, остальные — как будет выглядеть расклад после оплаты.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="suits">
+    <div class="wrap">
+      <h2>Язык карт</h2>
+      <div class="suits">
+        <div class="suit"><div class="icon">🔥</div><h3>Жезлы</h3><p>Энергия, действие, импульс к движению.</p></div>
+        <div class="suit"><div class="icon">💧</div><h3>Кубки</h3><p>Чувства, отношения, эмоциональная связь.</p></div>
+        <div class="suit"><div class="icon">⚔️</div><h3>Мечи</h3><p>Мысль, решение, конфликт и его прояснение.</p></div>
+        <div class="suit"><div class="icon">🪙</div><h3>Пентакли</h3><p>Дело, деньги, материальный результат.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="order">
+    <div class="wrap">
+      <h2>Получить расклад</h2>
+      <form class="form" action="#">
+        <div>
+          <label for="name">Имя</label>
+          <input type="text" id="name" name="name" placeholder="Как к вам обращаться">
+        </div>
+        <div>
+          <label for="question">Ваш вопрос</label>
+          <textarea id="question" name="question" rows="5" placeholder="Опишите ситуацию своими словами"></textarea>
+        </div>
+        <div>
+          <label for="format">Формат расклада</label>
+          <select id="format" name="format">
+            <option value="three" selected>Три карты — 300 ₽</option>
+            <option value="horseshoe">Подкова — 500 ₽</option>
+            <option value="cross">Кельтский крест — 700 ₽</option>
+          </select>
+        </div>
+        <button type="submit" class="btn btn-solid" id="order-btn">Получить расклад — 300 ₽</button>
+        <p class="form-note">Демо-версия: отправка формы пока не подключена.</p>
+      </form>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  Таро-агент · Структурированный разбор ситуации<br>
+  Демо-версия страницы. Расклады генерируются ИИ-агентом по вашему вопросу.
+</footer>
+
+
+<script>
+  (function () {
+    var select = document.getElementById('format');
+    var button = document.getElementById('order-btn');
+    if (!select || !button) return;
+    function updatePrice() {
+      var text = select.options[select.selectedIndex].text; // например: "Кельтский крест — 700 ₽"
+      var match = text.match(/(\d+)\s*₽/);
+      if (match) {
+        button.textContent = 'Получить расклад — ' + match[1] + ' ₽';
+      }
+    }
+    select.addEventListener('change', updatePrice);
+    updatePrice(); // синхронизируем с выбранным значением на случай, если selected стоит не на первом пункте
+  })();
+</script>
+
+</body>
+</html>
