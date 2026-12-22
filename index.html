@@ -4,11 +4,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Расклад Таро: взгляд на ситуацию и совет к действию</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%231a0d20%22%2F%3E%3Cpath%20d%3D%22M42%2010a24%2024%200%201%200%200%2044%2019%2019%200%201%201%200-44z%22%20fill%3D%22%23d9b45b%22%2F%3E%3Cpath%20d%3D%22M47%2016l1.8%204.2L53%2022l-4.2%201.8L47%2028l-1.8-4.2L41%2022l4.2-1.8z%22%20fill%3D%22%23e8c97a%22%2F%3E%3C%2Fsvg%3E">
 <style>
 :root{--bg:#211226;--bg2:#2a1a35;--gold:#d9b45b;--gold2:#e8c97a;--text:#f0e6d2;--muted:#cfc4b0}
 *{box-sizing:border-box;margin:0;padding:0}
 body{background:var(--bg);color:var(--text);font-family:Georgia,'Times New Roman',serif;line-height:1.6}
-section{scroll-margin-top:110px;padding:40px 0}
+section{scroll-margin-top:110px;padding:24px 0}
 .wrap{max-width:960px;margin:0 auto;padding:0 20px}
 
 /* — Шапка — */
@@ -105,6 +106,13 @@ h2{text-align:center;font-size:clamp(26px,4vw,36px);margin-bottom:10px;backgroun
 
 /* — Подвал — */
 footer{border-top:1px solid rgba(217,180,91,.25);padding:26px 20px;text-align:center;color:var(--muted);font-size:14px}
+/* — Правка: компактная секция заказа и стык секций — */
+#order{padding:20px 0 28px}
+#order .sec-sub{margin-bottom:16px}
+#order .form{gap:10px}
+#order .form input,#order .form textarea,#order .form select{padding:10px 14px}
+#order .form .btn{margin-top:2px}
+
 </style>
 </head>
 <body>
@@ -155,7 +163,7 @@ footer{border-top:1px solid rgba(217,180,91,.25);padding:26px 20px;text-align:ce
       <div class="steps">
         <div class="step"><h3>Вопрос</h3><p>Формулируете ситуацию и выбираете формат расклада в форме ниже.</p></div>
         <div class="step"><h3>Оплата</h3><p>Оплачиваете выбранный формат. Без подписок и скрытых платежей.</p></div>
-        <div class="step"><h3>Генерация</h3><p>ИИ-агент делает расклад по чёткой структуре из трёх позиций.</p></div>
+        <div class="step"><h3>Генерация</h3><p>ИИ-агент делает расклад по чёткой структуре — от трёх до десяти позиций, в зависимости от формата.</p></div>
         <div class="step"><h3>Результат</h3><p>Готовый разбор с конкретным советом к действию — на этой же странице.</p></div>
       </div>
     </div>
@@ -165,9 +173,9 @@ footer{border-top:1px solid rgba(217,180,91,.25);padding:26px 20px;text-align:ce
     <div class="wrap">
       <h2>Форматы</h2>
       <div class="plans">
-        <div class="plan"><h3>Три карты</h3><div class="price">300 ₽</div><p>Суть ситуации, скрытый фактор и вектор действий. Быстрый взгляд на вопрос.</p></div>
-        <div class="plan"><h3>Подкова</h3><div class="price">500 ₽</div><p>Семь позиций: прошлое, настоящее, препятствия, окружение, советы и перспективы.</p></div>
-        <div class="plan"><h3>Кельтский крест</h3><div class="price">700 ₽</div><p>Десять позиций. Глубокий разбор: корни ситуации, динамика и итог развития.</p></div>
+        <div class="plan"><h3>Три карты</h3><div class="price">299 ₽</div><p>Суть ситуации, скрытый фактор и вектор действий. Быстрый взгляд на вопрос.</p></div>
+        <div class="plan"><h3>Подкова</h3><div class="price">399 ₽</div><p>Семь позиций: прошлое, настоящее, препятствия, окружение, советы, перспективы и итог.</p></div>
+        <div class="plan"><h3>Кельтский крест</h3><div class="price">699 ₽</div><p>Десять позиций. Глубокий разбор: корни ситуации, динамика и итог развития.</p></div>
       </div>
     </div>
   </section>
@@ -175,7 +183,7 @@ footer{border-top:1px solid rgba(217,180,91,.25);padding:26px 20px;text-align:ce
   <section id="example">
     <div class="wrap">
       <h2>Пример расклада</h2>
-      <p class="sec-sub">Посмотрите, как выглядит готовый разбор: структура, тона карт, формулировки. Это демо — настоящий расклад агент составляет по вашему вопросу.</p>
+      <p class="sec-sub">Посмотрите, как выглядит готовый разбор: структура, названия карт, формулировки. Это демо — настоящий расклад агент составляет по вашему вопросу.</p>
       <div class="demo">
         <p class="demo-title">Демо-расклад на вопрос: «Стоит ли мне менять работу?». Нажмите на закрытую карту, чтобы открыть.</p>
         <div class="cards-row">
@@ -189,7 +197,7 @@ footer{border-top:1px solid rgba(217,180,91,.25);padding:26px 20px;text-align:ce
           </button>
           <button type="button" class="tcard" data-card="wheel" aria-label="Открыть карту">
             <span class="tback"></span>
-            <span class="tface"><span class="ic">☸️</span><span class="nm">Колесо Фортуны</span><span class="ps">Итог и совет</span></span>
+            <span class="tface"><span class="ic">☸️</span><span class="nm">Колесо Фортуны</span><span class="ps">Вектор действий</span></span>
           </button>
         </div>
         <div class="tinterp" id="interp"><b>Солнце · Суть ситуации.</b> Солнце — карта ясности: вы уже переросли текущую роль, и главная часть тревоги — не «смогу ли я», а «прав ли я, что хочу». Перемена здесь выглядит не побегом от проблем, а закономерным следующим шагом.</div>
@@ -213,7 +221,7 @@ footer{border-top:1px solid rgba(217,180,91,.25);padding:26px 20px;text-align:ce
   <section id="order">
     <div class="wrap">
       <h2>Получить расклад</h2>
-      <p class="sec-sub"><b style="color:var(--gold2)">Разбор пишет Фома</b> — наш ИИ-таро-агент. Скептик по характеру: не обещает чудес и не сюсюкает, зато раскладывает вопрос по полочкам, как аналитик — только на картах.</p>
+      <p class="sec-sub"><b style="color:var(--gold2)">Разбор пишет Фома</b> — наш ИИ-таро-агент. Скептик по характеру: не обещает чудес и не подыгрывает, зато раскладывает вопрос по полочкам, как аналитик — только на картах.</p>
       <form class="form" action="#">
         <div>
           <label for="name">Имя</label>
@@ -221,24 +229,24 @@ footer{border-top:1px solid rgba(217,180,91,.25);padding:26px 20px;text-align:ce
         </div>
         <div>
           <label for="question">Ваш вопрос</label>
-          <textarea id="question" name="question" rows="5" placeholder="Опишите ситуацию своими словами. Чем конкретнее вопрос — тем точнее разбор"></textarea>
+          <textarea id="question" name="question" rows="3" placeholder="Опишите ситуацию своими словами. Чем конкретнее вопрос — тем точнее разбор"></textarea>
         </div>
         <div class="chips">
           <span class="chip-label">Не знаете, как сформулировать? Нажмите на пример:</span>
           <button type="button" class="chip" data-q="Стоит ли мне менять работу?">Смена работы</button>
           <button type="button" class="chip" data-q="Как развиваются мои отношения?">Отношения</button>
           <button type="button" class="chip" data-q="Что мне делать с деньгами в ближайшие месяцы?">Деньги</button>
-          <button type="button" class="chip" data-q="Как пройти собеседование успешно?">Собеседование</button>
+          <button type="button" class="chip" data-q="Разберите мою текущую ситуацию: что происходит и на что обратить внимание?">Ситуация</button>
         </div>
         <div>
           <label for="format">Формат расклада</label>
           <select id="format" name="format">
-            <option value="three" selected>Три карты — 300 ₽</option>
-            <option value="horseshoe">Подкова — 500 ₽</option>
-            <option value="cross">Кельтский крест — 700 ₽</option>
+            <option value="three" selected>Три карты — 299 ₽</option>
+            <option value="horseshoe">Подкова — 399 ₽</option>
+            <option value="cross">Кельтский крест — 699 ₽</option>
           </select>
         </div>
-        <button type="submit" class="btn btn-solid" id="order-btn">Получить расклад — 300 ₽</button>
+        <button type="submit" class="btn btn-solid" id="order-btn">Получить расклад — 299 ₽</button>
         <p class="form-note">Разовая оплата — без подписок и автосписаний. Платите один раз.</p>
         <p class="form-note">Демо-версия: отправка формы пока не подключена.</p>
       </form>
@@ -249,7 +257,7 @@ footer{border-top:1px solid rgba(217,180,91,.25);padding:26px 20px;text-align:ce
 
 <footer>
   Таро-агент Фома · Структурированный разбор ситуации<br>
-  Демо-версия страницы. Расклады генерируются ИИ-агентом по вашему вопросу.
+  18+. Сервис предоставляется в развлекательных целях. Результаты раскладов не являются предсказанием, прогнозом или гарантией какого-либо события и не заменяют консультацию квалифицированных специалистов в области медицины, психологии, права и финансов. Ответственность за принятые решения несёт пользователь.
 </footer>
 
 
@@ -259,7 +267,7 @@ footer{border-top:1px solid rgba(217,180,91,.25);padding:26px 20px;text-align:ce
     var button = document.getElementById('order-btn');
     if (!select || !button) return;
     function updatePrice() {
-      var text = select.options[select.selectedIndex].text; // например: "Кельтский крест — 700 ₽"
+      var text = select.options[select.selectedIndex].text; // например: "Кельтский крест — 699 ₽"
       var match = text.match(/(\d+)\s*₽/);
       if (match) {
         button.textContent = 'Получить расклад — ' + match[1] + ' ₽';
@@ -276,7 +284,7 @@ footer{border-top:1px solid rgba(217,180,91,.25);padding:26px 20px;text-align:ce
     var texts = {
       sun: '<b>Солнце · Суть ситуации.</b> Солнце — карта ясности: вы уже переросли текущую роль, и главная часть тревоги — не «смогу ли я», а «прав ли я, что хочу». Перемена здесь выглядит не побегом от проблем, а закономерным следующим шагом.',
       moon: '<b>Луна · Скрытый фактор.</b> Луна — карта тумана: часть опасений не подтверждается фактами. За страхом перед переменой чаще стоит накопленная усталость, чем реальная угроза на новом месте. Стоит отделить проверяемые детали от домыслов.',
-      wheel: '<b>Колесо Фортуны · Итог и совет.</b> Перемена уже в движении — вопрос не «случится ли она», а «подготовитесь ли вы». Совет карты: не ждать идеального момента, а готовить почву — резюме, контакты, пробные собеседования.'
+      wheel: '<b>Колесо Фортуны · Вектор действий.</b> Перемена уже в движении — вопрос не «случится ли она», а «подготовитесь ли вы». Совет карты: не ждать идеального момента, а готовить почву — резюме, контакты, пробные собеседования.'
     };
     document.querySelectorAll('.tcard').forEach(function (card) {
       card.addEventListener('click', function () {
