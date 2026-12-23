@@ -15,7 +15,7 @@ section{scroll-margin-top:110px;padding:24px 0}
 /* — Шапка — */
 header{position:sticky;top:0;z-index:50;background:#1a0d20;border-bottom:1px solid rgba(217,180,91,.25)}
 .header-in{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 20px;max-width:1200px;margin:0 auto}
-.logo{color:var(--gold);font-size:22px;text-decoration:none}
+.logo{color:var(--gold);font-size:22px;text-decoration:none;white-space:nowrap}
 nav{display:flex;gap:22px;flex-wrap:wrap;justify-content:center}
 nav a{color:var(--text);text-decoration:none;font-family:Arial,sans-serif;font-size:15px}
 nav a:hover{color:var(--gold2)}
@@ -54,7 +54,9 @@ h2{text-align:center;font-size:clamp(26px,4vw,36px);margin-bottom:10px;backgroun
 
 /* — Форматы — */
 .plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
-.plan{background:var(--bg2);border:1px solid rgba(217,180,91,.3);border-radius:12px;padding:24px;text-align:center}
+.plan{display:block;background:var(--bg2);border:1px solid rgba(217,180,91,.3);border-radius:12px;padding:24px;text-align:center;color:inherit;text-decoration:none;cursor:pointer;transition:border-color .2s,transform .2s,box-shadow .2s}
+.plan:hover,.plan:focus-visible{border-color:var(--gold);transform:translateY(-3px);box-shadow:0 8px 24px rgba(0,0,0,.35)}
+.plan h3,.plan .price{pointer-events:none}
 .plan h3{color:var(--gold2);font-size:21px}
 .plan .price{color:var(--gold);font-size:30px;font-weight:bold;margin:8px 0 10px}
 .plan p{font-size:15px;color:var(--muted)}
@@ -173,11 +175,13 @@ footer{border-top:1px solid rgba(217,180,91,.25);padding:26px 20px;text-align:ce
     <div class="wrap">
       <h2>Форматы</h2>
       <div class="plans">
-        <div class="plan"><h3>Три карты</h3><div class="price">299 ₽</div><p>Суть ситуации, скрытый фактор и вектор действий. Быстрый взгляд на вопрос.</p></div>
-        <div class="plan"><h3>Подкова</h3><div class="price">399 ₽</div><p>Семь позиций: прошлое, настоящее, препятствия, окружение, советы, перспективы и итог.</p></div>
-        <div class="plan"><h3>Кельтский крест</h3><div class="price">699 ₽</div><p>Десять позиций. Глубокий разбор: корни ситуации, динамика и итог развития.</p></div>
+        <a class="plan" href="#order" data-plan="three" aria-label="Выбрать формат «Три карты» и перейти к заказу"><h3>Три карты</h3><div class="price">299 ₽</div><p>Суть ситуации, скрытый фактор и вектор действий. Быстрый взгляд на вопрос.</p></a>
+        <a class="plan" href="#order" data-plan="horseshoe" aria-label="Выбрать формат «Подкова» и перейти к заказу"><h3>Подкова</h3><div class="price">399 ₽</div><p>Семь позиций: прошлое, настоящее, препятствия, окружение, советы, перспективы и итог.</p></a>
+        <a class="plan" href="#order" data-plan="cross" aria-label="Выбрать формат «Кельтский крест» и перейти к заказу"><h3>Кельтский крест</h3><div class="price">699 ₽</div><p>Десять позиций. Глубокий разбор: корни ситуации, динамика и итог развития.</p></a>
       </div>
     </div>
+  
+
   </section>
 
   <section id="example">
@@ -228,6 +232,10 @@ footer{border-top:1px solid rgba(217,180,91,.25);padding:26px 20px;text-align:ce
           <input type="text" id="name" name="name" placeholder="Как к вам обращаться">
         </div>
         <div>
+          <label for="email">Email для ответа</label>
+          <input type="email" id="email" name="email" required placeholder="Куда прислать чек и расклад" autocomplete="email">
+        </div>
+        <div>
           <label for="question">Ваш вопрос</label>
           <textarea id="question" name="question" rows="3" placeholder="Опишите ситуацию своими словами. Чем конкретнее вопрос — тем точнее разбор"></textarea>
         </div>
@@ -260,6 +268,21 @@ footer{border-top:1px solid rgba(217,180,91,.25);padding:26px 20px;text-align:ce
   18+. Сервис предоставляется в развлекательных целях. Результаты раскладов не являются предсказанием, прогнозом или гарантией какого-либо события и не заменяют консультацию квалифицированных специалистов в области медицины, психологии, права и финансов. Ответственность за принятые решения несёт пользователь.
 </footer>
 
+
+<script>
+  (function () {
+    var select = document.getElementById('format');
+    document.querySelectorAll('a.plan[data-plan]').forEach(function (card) {
+      card.addEventListener('click', function () {
+        var v = card.getAttribute('data-plan');
+        if (select && v) {
+          select.value = v;
+          select.dispatchEvent(new Event('change'));
+        }
+      });
+    });
+  })();
+</script>
 
 <script>
   (function () {
