@@ -115,6 +115,13 @@ footer{border-top:1px solid rgba(217,180,91,.25);padding:26px 20px;text-align:ce
 #order .form input,#order .form textarea,#order .form select{padding:10px 14px}
 #order .form .btn{margin-top:2px}
 
+
+/* v26: уплотнение шапки на узких экранах */
+@media (max-width:480px){
+  .header-in{flex-direction:column;gap:6px;padding:12px 14px}
+  nav{gap:8px 14px}
+  nav a{font-size:13.5px}
+}
 </style>
 </head>
 <body>
