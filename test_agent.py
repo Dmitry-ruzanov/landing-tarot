@@ -1,9 +1,24 @@
 import random, uuid, requests
+import base64
 import urllib3
 urllib3.disable_warnings(urllib3.exceptions.InsecureRequestWarning)
+# --- КОНФИГ (ключи читаем из .env, в код не пишем) ---
+import os
+
+def load_env(path=".env"):
+    if os.path.exists(path):
+        for line in open(path, encoding="utf-8"):
+            line = line.strip()
+            if line and "=" in line and not line.startswith("#"):
+                key, value = line.split("=", 1)
+                os.environ.setdefault(key.strip(), value.strip())
+
+load_env()
+
+CLIENT_ID = os.environ.get("GIGACHAT_CLIENT_ID")
+CLIENT_SECRET = os.environ.get("GIGACHAT_CLIENT_SECRET")
 # ---------- КОНФИГ ----------
-CLIENT_ID = "01a2a93e-2309-7459-8973-22c686ebef7e"        # вставь сюда Client ID
-CLIENT_SECRET = "a95249a0-917b-4a3d-806b-a02e99c88828"    # вставь сюда Client Secret
+
 # Authorization Key = base64 строка "client_id:client_secret" из кабинета
 
 DECK = ["Шут", "Маг", "Верховная жрица", "Императрица", "Император",
@@ -28,13 +43,11 @@ PROMPT = """Ты — таролог-агент, делаешь расклад «
 Вопрос клиента: {question}"""
 
 def get_token():
+    auth = CLIENT_SECRET
     r = requests.post(
         "https://ngw.devices.sberbank.ru:9443/api/v2/oauth",
         headers={"Content-Type": "application/x-www-form-urlencoded",
-                 "Authorization": f"Basic {CLIENT_ID}:{CLIENT_SECRET}".replace(
-                     f"Basic {CLIENT_ID}:{CLIENT_SECRET}",
-                     "Basic " + __import__("base64").b64encode(
-                         f"{CLIENT_ID}:{CLIENT_SECRET}".encode()).decode()),
+                 "Authorization": f"Basic {auth}",
                  "RqUID": str(uuid.uuid4())},
         data={"scope": "GIGACHAT_API_PERS"},
         verify=False)  # для теста; в проде — сертификаты НУЦ Минцифры
