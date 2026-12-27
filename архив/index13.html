@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Расклад Таро — структурированный разбор ситуации</title>
+<meta name="description" content="ИИ-таро-агент Фома: структурированный разбор ситуации без мистики и обещаний. Три карты или Крест — результат сразу после оплаты. Разовая оплата, без подписок.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='0.9em' font-size='90'>&#127922;</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=PT+Sans:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#150a1e; --bg2:#1d1128; --panel:#241633; --line:#3d2a52;
+  --gold:#d4af37; --gold2:#e8c96a; --text:#f0e6d2; --muted:#b9a8c9;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:"PT Sans",Arial,sans-serif;font-size:17px;line-height:1.6}
+h1,h2,h3,.brand{font-family:"Playfair Display",Georgia,serif;color:var(--gold2)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+section{padding:56px 0}
+/* ---------- nav ---------- */
+nav{position:sticky;top:0;z-index:50;background:rgba(21,10,30,.92);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.nav-in{display:flex;align-items:center;justify-content:space-between;height:60px}
+.brand{font-size:1.4rem;text-decoration:none}
+.nav-links{display:flex;gap:26px}
+.nav-links a{color:var(--text);text-decoration:none;font-size:.95rem;opacity:.85}
+.nav-links a:hover{color:var(--gold2);opacity:1}
+@media(max-width:640px){.nav-links{gap:14px}.nav-links a{font-size:.8rem}}
+/* ---------- hero ---------- */
+.hero{min-height:88vh;display:flex;align-items:center;text-align:center;
+  background:linear-gradient(180deg,rgba(21,10,30,.55),rgba(21,10,30,.92) 78%),url("images/hero-tarot.png") center/cover no-repeat,#241633;}
+.hero h1{font-size:clamp(2.6rem,7vw,4.6rem);letter-spacing:.04em;text-shadow:0 2px 24px rgba(0,0,0,.6)}
+.hero p{max-width:640px;margin:22px auto 0;font-size:clamp(1.05rem,2vw,1.3rem)}
+.hero-btns{display:flex;gap:18px;justify-content:center;flex-wrap:wrap;margin-top:34px}
+.btn{display:inline-block;padding:15px 34px;border:1.5px solid var(--gold);border-radius:10px;
+  color:var(--gold2);font-family:"PT Sans",Arial,sans-serif;font-weight:700;font-size:1.05rem;
+  text-decoration:none;cursor:pointer;background:transparent;transition:background .25s,transform .25s}
+.btn:hover{background:rgba(212,175,55,.14);transform:translateY(-2px)}
+.btn:active{transform:translateY(0)}
+.btn:focus-visible{outline:2px solid var(--gold2);outline-offset:3px}
+/* ---------- how ---------- */
+.sec-title{font-size:clamp(1.8rem,4vw,2.6rem);text-align:center;margin-bottom:8px}
+.sec-sub{text-align:center;color:var(--muted);margin-bottom:38px}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
+@media(max-width:900px){.grid4{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.grid4,.grid2{grid-template-columns:1fr}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:26px 22px;text-align:center;transition:border-color .25s,transform .25s}
+.card:hover{border-color:var(--gold);transform:translateY(-3px)}
+.card h3{font-size:1.3rem;margin-bottom:10px}
+.card p{color:var(--muted);font-size:.98rem}
+/* ---------- formats ---------- */
+.fmt{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:30px 26px;text-align:center;transition:border-color .25s}
+.fmt:hover{border-color:var(--gold)}
+.fmt h3{font-size:1.5rem}
+.price{font-family:"Playfair Display",Georgia,serif;font-size:2.1rem;color:var(--gold);margin:12px 0 6px}
+.fmt .note{color:var(--muted);font-size:.9rem;margin-bottom:16px}
+.fmt ul{list-style:none;margin:0 0 22px;color:var(--text)}
+.fmt li{padding:6px 0;border-bottom:1px dashed rgba(212,175,55,.18);font-size:.98rem}
+.fmt li:last-child{border-bottom:none}
+/* ---------- demo ---------- */
+.demo{display:flex;gap:26px;align-items:flex-start;flex-wrap:wrap;justify-content:center}
+.cards{display:flex;gap:20px;justify-content:center;flex:0 0 auto}
+.card-slot{width:150px;perspective:900px}
+.card-inner{position:relative;width:150px;height:240px;transform-style:preserve-3d;transition:transform .7s cubic-bezier(.4,.2,.2,1);cursor:pointer}
+.card-slot.flipped .card-inner{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;border-radius:12px;backface-visibility:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:12px;text-align:center}
+.face-back{background:linear-gradient(160deg,#2c1b42,#1a0f28);border:1.5px solid var(--gold);color:var(--gold2)}
+.face-back .orn{font-size:2.2rem}
+.face-back span{font-size:.8rem;letter-spacing:.08em;margin-top:8px;color:var(--muted)}
+.face-front{background:#fdf6e3;border:1.5px solid var(--gold);color:#2c1b42;transform:rotateY(180deg)}
+.face-front .sym{font-size:2.6rem}
+.face-front .nm{font-family:"Playfair Display",Georgia,serif;font-weight:700;margin-top:6px}
+.face-front .pos{font-size:.75rem;color:#7a5c10;margin-top:4px}
+@media(max-width:560px){.cards{gap:10px}.card-slot,.card-inner{width:96px;height:158px}.face-back .orn{font-size:1.6rem}}
+.demo-text{flex:1 1 320px;max-width:440px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:24px}
+.demo-text .tag{color:var(--gold);font-size:.85rem;letter-spacing:.1em;text-transform:uppercase}
+.demo-text h3{margin:6px 0 12px;font-size:1.4rem}
+.demo-text p{color:var(--muted)}
+.demo-hint{width:100%;text-align:center;color:var(--muted);font-size:.9rem;margin-top:8px}
+/* ---------- form ---------- */
+.order{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:30px;max-width:680px;margin:0 auto}
+label{display:block;font-size:.9rem;color:var(--muted);margin:18px 0 6px}
+input[type=text],textarea{width:100%;background:var(--bg2);border:1px solid var(--line);border-radius:8px;color:var(--text);padding:12px 14px;font:inherit}
+input:focus,textarea:focus{outline:2px solid var(--gold)}
+textarea{min-height:90px;resize:vertical}
+.chips{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+.chip{border:1px solid var(--gold);color:var(--gold2);background:transparent;border-radius:20px;padding:6px 16px;font-size:.88rem;cursor:pointer;font-family:inherit;transition:background .2s}
+.chip:hover,.chip.on{background:rgba(212,175,55,.16)}
+.radios{display:flex;gap:14px;flex-wrap:wrap;margin-top:6px}
+.radios label{flex:1;min-width:200px;display:flex;gap:10px;align-items:center;background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:14px;color:var(--text);cursor:pointer;margin:0}
+.radios label:has(input:checked){border-color:var(--gold)}
+.pay-note{text-align:center;color:var(--muted);font-size:.92rem;margin-top:14px}
+.form-ok{display:none;margin-top:16px;padding:14px;border:1px solid var(--gold);border-radius:10px;color:var(--gold2);text-align:center}
+/* ---------- footer ---------- */
+footer{border-top:1px solid var(--line);padding:34px 0;text-align:center;color:var(--muted);font-size:.9rem}
+footer .foma{color:var(--text);margin-bottom:10px}
+.disc{max-width:620px;margin:10px auto 0;font-size:.82rem;opacity:.75}
+/* ---------- reveal ---------- */
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
+.reveal.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}.card-inner{transition:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap nav-in">
+    <a class="brand" href="#top">Таро-агент</a>
+    <div class="nav-links">
+      <a href="#how">Как это работает</a>
+      <a href="#formats">Форматы</a>
+      <a href="#demo">Пример</a>
+      <a href="#order">Получить расклад</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <h1>РАСКЛАД ТАРО</h1>
+    <p>Без мистики и обещаний. Структурированный разбор: суть ситуации, скрытый фактор и вектор действий. Результат — сразу после оплаты.</p>
+    <div class="hero-btns">
+      <a class="btn" href="#order">Получить расклад</a>
+      <a class="btn" href="#how">Как это работает</a>
+    </div>
+  </div>
+</header>
+
+<section id="how">
+  <div class="wrap">
+    <h2 class="sec-title reveal">Как это работает</h2>
+    <p class="sec-sub reveal">Четыре шага — и разбор у вас</p>
+    <div class="grid4">
+      <div class="card reveal">
+        <h3>Вопрос</h3>
+        <p>Формулируете ситуацию и выбираете формат расклада в форме ниже.</p>
+      </div>
+      <div class="card reveal">
+        <h3>Оплата</h3>
+        <p>Оплачиваете выбранный формат — от 300 &#8381;. Без подписок и скрытых платежей.</p>
+      </div>
+      <div class="card reveal">
+        <h3>Генерация</h3>
+        <p>Таро-агент Фома делает расклад по чёткой структуре из трёх позиций.</p>
+      </div>
+      <div class="card reveal">
+        <h3>Результат</h3>
+        <p>Готовый разбор с конкретным советом к действию — на этой же странице.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="formats">
+  <div class="wrap">
+    <h2 class="sec-title reveal">Форматы</h2>
+    <p class="sec-sub reveal">Разовая оплата. Без подписок и автосписаний.</p>
+    <div class="grid2">
+      <div class="fmt reveal">
+        <h3>Три карты</h3>
+        <div class="price">300 &#8381;</div>
+        <div class="note">быстрый разбор</div>
+        <ul>
+          <li>Суть ситуации</li>
+          <li>Скрытый фактор</li>
+          <li>Совет к действию</li>
+        </ul>
+        <button class="btn pick" data-fmt="three">Выбрать формат</button>
+      </div>
+      <div class="fmt reveal">
+        <h3>Крест</h3>
+        <div class="price">600 &#8381;</div>
+        <div class="note">подробный разбор</div>
+        <ul>
+          <li>Расклад из пяти карт</li>
+          <li>Трактовка каждой позиции</li>
+          <li>Итог: что делать, что отпустить</li>
+        </ul>
+        <button class="btn pick" data-fmt="cross">Выбрать формат</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="demo">
+  <div class="wrap">
+    <h2 class="sec-title reveal">Пример: расклад «Три карты»</h2>
+    <p class="sec-sub reveal">Нажмите на закрытую карту — она перевернётся</p>
+    <div class="demo reveal">
+      <div class="cards">
+        <div class="card-slot flipped" data-pos="sun">
+          <div class="card-inner">
+            <div class="face face-back"><div class="orn">&#10022;</div><span>ТАРО</span></div>
+            <div class="face face-front"><div class="sym">&#9728;</div><div class="nm">Солнце</div><div class="pos">Суть ситуации</div></div>
+          </div>
+        </div>
+        <div class="card-slot" data-pos="moon">
+          <div class="card-inner">
+            <div class="face face-back"><div class="orn">&#10022;</div><span>ТАРО</span></div>
+            <div class="face face-front"><div class="sym">&#9789;</div><div class="nm">Луна</div><div class="pos">Скрытый фактор</div></div>
+          </div>
+        </div>
+        <div class="card-slot" data-pos="star">
+          <div class="card-inner">
+            <div class="face face-back"><div class="orn">&#10022;</div><span>ТАРО</span></div>
+            <div class="face face-front"><div class="sym">&#9737;</div><div class="nm">Звезда</div><div class="pos">Вектор действий</div></div>
+          </div>
+        </div>
+      </div>
+      <div class="demo-text">
+        <div class="tag" id="demo-tag">Суть ситуации</div>
+        <h3 id="demo-name">Солнце</h3>
+        <p id="demo-body">Это иллюстрация формата, а не данные реального пользователя. Открытая карта — суть ситуации: то, что уже видно и не требует догадок. В разборе такая позиция отвечает на вопрос «что происходит на самом деле» — коротко и без прикрас.</p>
+      </div>
+      <div class="demo-hint">Пример показывает структуру разбора. Ваш разбор Фома соберёт по вашему вопросу.</div>
+    </div>
+  </div>
+</section>
+
+<section id="order">
+  <div class="wrap">
+    <h2 class="sec-title reveal">Сформулируйте запрос</h2>
+    <p class="sec-sub reveal">Чем конкретнее вопрос — тем точнее разбор</p>
+    <form class="order reveal" id="order-form">
+      <label for="q">Ваш вопрос</label>
+      <textarea id="q" placeholder="Например: стоит ли мне менять работу в ближайшие три месяца?"></textarea>
+      <div class="chips">
+        <button type="button" class="chip">Смена работы</button>
+        <button type="button" class="chip">Отношения</button>
+        <button type="button" class="chip">Деньги</button>
+        <button type="button" class="chip">Собеседование</button>
+      </div>
+      <label>Формат расклада</label>
+      <div class="radios">
+        <label><input type="radio" name="fmt" value="Три карты — 300 &#8381;" checked> Три карты — 300 &#8381;</label>
+        <label><input type="radio" name="fmt" value="Крест — 600 &#8381;"> Крест — 600 &#8381;</label>
+      </div>
+      <label for="contact">Куда прислать разбор</label>
+      <input type="text" id="contact" placeholder="Почта или контакт в MAX">
+      <div style="text-align:center;margin-top:24px">
+        <button type="submit" class="btn" style="font-size:1.15rem">Получить расклад</button>
+        <div class="pay-note">Разовая оплата — без подписок и автосписаний. Платите один раз.</div>
+      </div>
+      <div class="form-ok" id="form-ok"></div>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foma">Таро-агент Фома. Скептик: не обещает чудес — раскладывает по полочкам.</div>
+    <div>&#169; 2026 raskladtarot.ru</div>
+    <div class="disc">Разбор — инструмент размышления, а не предсказание неизбежного: решения и действия всегда остаются за вами. Расклад не заменяет консультацию врача, юриста или финансового специалиста.</div>
+  </div>
+</footer>
+
+<script>
+const DEMO = {
+  sun:  {tag:'Суть ситуации', name:'Солнце',  body:'Это иллюстрация формата, а не данные реального пользователя. Открытая карта — суть ситуации: то, что уже видно и не требует догадок. В разборе такая позиция отвечает на вопрос «что происходит на самом деле» — коротко и без прикрас.'},
+  moon: {tag:'Скрытый фактор', name:'Луна',   body:'Иллюстрация формата, не данные реального пользователя. Скрытый фактор — то, на что вы не смотрите, потому что внимание занято очевидным. В разборе эта позиция показывает, что за этим стоит.'},
+  star: {tag:'Вектор действий', name:'Звезда', body:'Иллюстрация формата, не данные реального пользователя. Вектор действий — не предсказание, а конкретный шаг: что сделать первым, чтобы ситуация сдвинулась. Фома формулирует его так, чтобы завтра можно было начать.'}
+};
+document.querySelectorAll('.card-slot').forEach(slot => {
+  slot.addEventListener('click', () => {
+    slot.classList.add('flipped');
+    const d = DEMO[slot.dataset.pos];
+    document.getElementById('demo-tag').textContent = d.tag;
+    document.getElementById('demo-name').textContent = d.name;
+    document.getElementById('demo-body').textContent = d.body;
+  });
+});
+const EXAMPLES = {
+  'Смена работы':'Что мне даст смена работы в ближайшие три месяца?',
+  'Отношения':'Что важно понять в моих отношениях с этим человеком?',
+  'Деньги':'Откуда ждать улучшения финансового положения в этом месяце?',
+  'Собеседование':'Пройду ли собеседование, и на что обратить внимание?'
+};
+document.querySelectorAll('.chip').forEach(chip => {
+  chip.addEventListener('click', () => {
+    document.getElementById('q').value = EXAMPLES[chip.textContent.trim()];
+    document.querySelectorAll('.chip').forEach(c => c.classList.remove('on'));
+    chip.classList.add('on');
+  });
+});
+document.querySelectorAll('.pick').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const val = btn.dataset.fmt === 'three' ? 'Три карты — 300 ₽' : 'Крест — 600 ₽';
+    document.querySelectorAll('input[name=fmt]').forEach(r => { if (r.value === val) r.checked = true; });
+    document.getElementById('order').scrollIntoView({behavior:'smooth'});
+  });
+});
+document.getElementById('order-form').addEventListener('submit', e => {
+  e.preventDefault();
+  const q = document.getElementById('q').value.trim();
+  const c = document.getElementById('contact').value.trim();
+  const fmt = document.querySelector('input[name=fmt]:checked').value;
+  const ok = document.getElementById('form-ok');
+  if (!q || !c) {
+    ok.textContent = 'Заполните вопрос и контакт для отправки разбора.';
+  } else {
+    ok.textContent = 'Запрос принят: «' + fmt + '». Дальше — оплата выбранного формата, и разбор уйдёт на указанный контакт.';
+  }
+  ok.style.display = 'block';
+});
+const io = new IntersectionObserver(entries => {
+  entries.forEach(en => { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } });
+}, {threshold:.15});
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+</script>
+</body>
+</html>
