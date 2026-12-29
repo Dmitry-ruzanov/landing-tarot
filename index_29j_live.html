@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Расклад Таро: взгляд на ситуацию и совет к действию</title>
+<!-- v29l: база 29j.bak + хиро-баннер (как в 29j.bak) + сетка колоды из 22 карт -->
+<style>
+:root{--bg:#160a26;--bg2:#1a0b2e;--panel:#241238;--panel2:#2c1846;--gold:#c9a227;--gold-l:#e8c96a;--text:#e8e0f0;--muted:#b9a8d0}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:linear-gradient(180deg,#1a0b2e,#160a26);color:var(--text);font-family:Georgia,"Times New Roman",serif;line-height:1.65;min-height:100vh}
+header{position:sticky;top:0;z-index:10;background:rgba(26,11,46,.93);border-bottom:1px solid rgba(201,162,39,.35);padding:14px 24px;display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+.logo{color:var(--gold-l);font-size:22px;letter-spacing:.5px}
+nav{display:flex;gap:22px;flex-wrap:wrap}
+nav a{color:#d8cfa8;text-decoration:none;font-size:15px}
+nav a:hover{color:var(--gold-l)}
+.wrap{max-width:960px;margin:0 auto;padding:56px 20px}
+h1{font-size:34px;color:var(--gold-l);text-align:center;margin-bottom:14px}
+h2{font-size:26px;color:var(--gold-l);margin-bottom:18px;text-align:center}
+.lead{text-align:center;font-size:18px;color:var(--muted);max-width:680px;margin:0 auto 26px}
+.badge-row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:30px}
+.badge{border:1px solid var(--gold);border-radius:20px;padding:6px 14px;color:var(--gold-l);font-size:14px}
+.btn{display:inline-block;background:linear-gradient(180deg,#e8c96a,#c9a227);color:#241238;font-weight:bold;font-family:inherit;font-size:17px;border:none;border-radius:10px;padding:14px 30px;cursor:pointer;box-shadow:0 6px 20px rgba(201,162,39,.25);transition:transform .15s,box-shadow .15s;text-decoration:none}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 26px rgba(201,162,39,.35)}
+.btn:disabled{opacity:.6;cursor:wait}
+.center{text-align:center}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px;margin-top:10px}
+.step{background:var(--panel);border:1px solid rgba(201,162,39,.3);border-radius:12px;padding:20px}
+.step b{color:var(--gold-l);display:block;margin-bottom:8px}
+.formats{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+.fmt{background:var(--panel);border:1px solid rgba(201,162,39,.3);border-radius:12px;padding:20px;text-align:center}
+.fmt b{color:var(--gold-l)}
+.fmt .price{color:var(--gold-l);font-size:20px;margin:8px 0}
+.demo-panel{background:var(--panel);border:1px solid rgba(201,162,39,.3);border-radius:12px;padding:24px}
+.demo-cards{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin:16px 0}
+.demo-card{width:120px;height:198px;border:1px solid var(--gold);border-radius:10px;background:linear-gradient(160deg,#3a1a5e,#241238);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;padding:8px;box-shadow:0 8px 24px rgba(0,0,0,.5)}
+.demo-card .e{font-size:36px}
+.demo-card .n{font-size:11px;color:var(--gold-l)}
+.demo-card .p{font-size:10px;color:var(--muted)}
+.suits{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-top:10px}
+.suit{background:var(--panel);border:1px solid rgba(201,162,39,.3);border-radius:12px;padding:16px}
+.form{background:var(--panel);border:1px solid rgba(201,162,39,.35);border-radius:14px;padding:26px;display:grid;gap:16px;max-width:640px;margin:0 auto}
+.form label{display:grid;gap:6px;font-size:14px;color:var(--muted)}
+.form input,.form textarea,.form select{background:#1a0b2e;border:1px solid rgba(201,162,39,.4);border-radius:8px;color:var(--text);font-family:inherit;font-size:16px;padding:10px 12px;width:100%}
+.form fieldset{border:1px solid rgba(201,162,39,.3);border-radius:10px;padding:12px 14px;display:grid;gap:8px}
+.form legend{color:var(--gold-l);font-size:14px;padding:0 6px}
+.tones{display:flex;gap:14px;flex-wrap:wrap}
+.tones label{display:flex;align-items:center;gap:6px;cursor:pointer;color:var(--text);font-size:15px}
+.agent-result{background:#2c1846;border:1px solid var(--gold);border-radius:12px;padding:22px;margin:18px auto 0;max-width:640px;white-space:pre-line;font-size:16px}
+.agent-result.err{border-color:#c0392b;color:#f2c9c4}
+/* --- карты расклада: переворот и рамки --- */
+.spread-cards{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin:18px 0 8px}
+.spread-cards .tcard3d{width:120px;height:198px;perspective:800px}
+.spread-cards .card-inner{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .8s cubic-bezier(.4,.2,.2,1)}
+.spread-cards .flipped .card-inner{transform:rotateY(180deg)}
+.spread-cards .card-face{position:absolute;inset:0;backface-visibility:hidden;border-radius:10px;overflow:hidden;border:1px solid #c9a227;box-shadow:0 8px 24px rgba(0,0,0,.5);display:flex;align-items:center;justify-content:center}
+.spread-cards .card-face img{width:100%;height:100%;object-fit:cover;display:block}
+.spread-cards .card-back{background:linear-gradient(160deg,#3a1a5e,#1a0b2e 60%)}
+.spread-cards .card-back .card-back-mark{font-size:34px;color:#c9a227;opacity:.9}
+.spread-cards .card-back img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.spread-cards .card-front{transform:rotateY(180deg);background:#241238;flex-direction:column;gap:6px;padding:8px}
+.spread-cards .reversed .card-front img{transform:rotate(180deg)}
+.spread-cards .card-emoji{font-size:40px}
+.spread-cards .card-pos{position:absolute;top:0;left:0;right:0;padding:4px 3px;font-size:10px;text-align:center;background:rgba(26,11,46,.75);color:#b9a06a}
+.spread-cards .card-name{position:absolute;left:0;right:0;bottom:0;padding:5px 3px;font-size:11px;line-height:1.25;text-align:center;background:rgba(26,11,46,.88);color:#e8c96a}
+footer{border-top:1px solid rgba(201,162,39,.35);padding:26px 20px;text-align:center;color:var(--muted);font-size:13px}
+footer .disclaimer{max-width:680px;margin:0 auto 8px}
+/* --- хиро-баннер (как в 29j.bak) --- */
+.hero{position:relative;min-height:420px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;text-align:center;padding:60px 20px;background:url('images/hero-tarot.png') center/cover no-repeat}
+.hero::before{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(22,10,38,.55),rgba(22,10,38,.78))}
+.hero > *{position:relative}
+.hero-btns{display:flex;gap:14px;flex-wrap:wrap;justify-content:center}
+.btn-ghost{background:transparent;color:var(--gold-l);border:1px solid var(--gold);box-shadow:none}
+.btn-ghost:hover{box-shadow:0 6px 20px rgba(201,162,39,.25)}
+.hero-lead{font-size:20px;max-width:640px;margin:0 auto;color:#f0e8d8;text-shadow:0 2px 10px rgba(0,0,0,.7)}
+/* --- сетка колоды: 22 карты старшего аркана --- */
+.tarot-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:18px}
+.tarot-card{display:block;text-decoration:none;color:inherit;border-radius:10px;transition:transform .25s,box-shadow .25s}
+.tarot-card:hover{transform:translateY(-4px);box-shadow:0 6px 24px rgba(201,162,39,.35)}
+.tarot-card img{width:100%;aspect-ratio:3/5;object-fit:cover;border-radius:8px;display:block;background:var(--panel2)}
+.tarot-card figcaption{text-align:center;margin-top:8px;font-size:.9rem}
+.tarot-card .num{color:var(--gold-l);font-weight:bold}
+.tarot-card .val{display:block;font-size:.78rem;color:var(--muted)}
+@media(max-width:640px){nav{gap:12px;justify-content:center}h1{font-size:26px}h2{font-size:22px}.wrap{padding:40px 14px}.tarot-grid{grid-template-columns:repeat(2,1fr)}.hero{min-height:320px;padding:40px 14px}.hero-lead{font-size:16px}}
+</style>
+</head>
+<body>
+
+<header>
+  <span class="logo">Таро-агент</span>
+  <nav>
+    <a href="#how">Как это работает</a>
+    <a href="#formats">Форматы</a>
+    <a href="#demo">Пример</a>
+    <a href="#arcana">Колода</a>
+    <a href="#order">Получить расклад</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="hero-btns">
+    <a class="btn" href="#order">Получить расклад</a>
+    <a class="btn btn-ghost" href="#how">Как это работает</a>
+  </div>
+  <p class="hero-lead">Расклад <b>индивидуальный</b>, генерируется моментально — не надо записываться и ждать ответа</p>
+</section>
+
+<section class="wrap" id="how">
+  <h2>Как это работает</h2>
+  <div class="steps">
+    <div class="step"><b>Вопрос</b>Формулируете ситуацию и выбираете формат расклада в форме ниже.</div>
+    <div class="step"><b>Оплата</b>Оплачиваете выбранный формат. Без подписок и скрытых платежей.</div>
+    <div class="step"><b>Генерация</b>ИИ-агент делает расклад по чёткой структуре — от трёх до десяти позиций, в зависимости от выбранного формата.</div>
+    <div class="step"><b>Результат</b>Готовый разбор с конкретным советом к действию — на этой же странице.</div>
+  </div>
+</section>
+
+<section class="wrap" id="formats">
+  <h2>Форматы расклада</h2>
+  <div class="formats">
+    <div class="fmt"><b>Три карты</b><div class="price">299 ₽</div>Взгляд на ситуацию и совет к действию: суть, скрытый фактор, вектор.</div>
+    <div class="fmt"><b>Подкова</b><div class="price">7 карт</div>Прошлое, препятствия, окружение, советы и итог.</div>
+    <div class="fmt"><b>Кельтский крест</b><div class="price">10 карт</div>Полная картина ситуации: корни, надежды, страхи и перспектива.</div>
+  </div>
+</section>
+
+<section class="wrap" id="demo">
+  <h2>Пример расклада</h2>
+  <div class="demo-panel">
+    <p style="text-align:center;color:var(--muted)">Вопрос: «Стоит ли менять работу?» — тон «Жёсткая правда»</p>
+    <div class="demo-cards">
+      <div class="demo-card"><span class="e">🏺</span><span class="n">Королева Кубков</span><span class="p">Суть ситуации</span></div>
+      <div class="demo-card"><span class="e">🏺</span><span class="n">Семёрка Кубков</span><span class="p">Скрытый фактор</span></div>
+      <div class="demo-card"><span class="e">🔥</span><span class="n">Король Жезлов</span><span class="p">Вектор действий</span></div>
+    </div>
+    <p>Прошлое и основа: Королева Кубков говорит о вашем внутреннем состоянии и стремлениях, связанных с чувствами и эмоциями. Настоящее положение вещей отражает карта Семёрка Кубков — небольшой дискомфорт и желание чего-то нового. Король Жезлов в позиции исхода показывает: перемены возможны и даже необходимы. У вас есть сила и решимость действовать.</p>
+  </div>
+</section>
+
+<section class="wrap" id="language">
+  <h2>Язык карт</h2>
+  <p style="text-align:center;color:var(--muted);max-width:680px;margin:0 auto">Старшие арканы говорят о судьбоных темах, младшие — о повседневных делах. Четыре масти — четыре стихии жизни:</p>
+  <div class="suits">
+    <div class="suit">🔥 <b>Жезлы</b> — энергия, дело, инициатива</div>
+    <div class="suit">🏺 <b>Кубки</b> — чувства, отношения, сердце</div>
+    <div class="suit">⚔️ <b>Мечи</b> — мысли, конфликты, решения</div>
+    <div class="suit">🪙 <b>Пентакли</b> — деньги, материя, результаты</div>
+  </div>
+</section>
+
+<section class="wrap" id="arcana">
+  <h2>Старший аркан — 22 карты</h2>
+  <div class="tarot-grid">
+    <a class="tarot-card" href="#arcana-0"><figure><img src="cards/the_fool.jpg" alt="0. Шут — начало пути, доверие к дороге" loading="lazy"><figcaption><span class="num">0</span> · Шут<span class="val">начало пути</span></figcaption></figure></a>
+    <a class="tarot-card" href="#arcana-1"><figure><img src="cards/magician.jpg" alt="I. Маг — воля и сила замысла" loading="lazy"><figcaption><span class="num">I</span> · Маг<span class="val">воля и замысел</span></figcaption></figure></a>
+    <a class="tarot-card" href="#arcana-2"><figure><img src="cards/high_priestess_magic.jpg" alt="II. Жрица — я сам вписываю то, что желаю" loading="lazy"><figcaption><span class="num">II</span> · Жрица<span class="val">я — Жрец своей жизни</span></figcaption></figure></a>
+    <a class="tarot-card" href="#arcana-3"><figure><img src="cards/empress_magic.jpg" alt="III. Императрица — изобилие и рост" loading="lazy"><figcaption><span class="num">III</span> · Императрица<span class="val">изобилие</span></figcaption></figure></a>
+    <a class="tarot-card" href="#arcana-4"><figure><img src="cards/emperor.jpg" alt="IV. Император — опора и порядок" loading="lazy"><figcaption><span class="num">IV</span> · Император<span class="val">опора и порядок</span></figcaption></figure></a>
+    <a class="tarot-card" href="#arcana-5"><figure><img src="cards/hierophant.jpg" alt="V. Иерофант — знание и наставник" loading="lazy"><figcaption><span class="num">V</span> · Иерофант<span class="val">знание</span></figcaption></figure></a>
+    <a class="tarot-card" href="#arcana-6"><figure><img src="cards/lovers.jpg" alt="VI. Влюблённые — выбор сердца" loading="lazy"><figcaption><span class="num">VI</span> · Влюблённые<span class="val">выбор сердца</span></figcaption></figure></a>
+    <a class="tarot-card" href="#arcana-7"><figure><img src="cards/chariot.jpg" alt="VII. Колесница — движение и победа" loading="lazy"><figcaption><span class="num">VII</span> · Колесница<span class="val">движение к победе</span></figcaption></figure></a>
+    <a class="tarot-card" href="#arcana-8"><figure><img src="cards/strength.jpg" alt="VIII. Сила — мягкая власть над стихией" loading="lazy"><figcaption><span class="num">VIII</span> · Сила<span class="val">внутренняя сила</span></figcaption></figure></a>
+    <a class="tarot-card" href="#arcana-9"><figure><img src="cards/hermit.jpg" alt="IX. Отшельник — тишина и ответ внутри" loading="lazy"><figcaption><span class="num">IX</span> · Отшельник<span class="val">ответ внутри</span></figcaption></figure></a>
+    <a class="tarot-card" href="#arcana-10"><figure><img src="cards/wheel_of_fortune.jpg" alt="X. Колесо Фортуны — поворот судьбы" loading="lazy"><figcaption><span class="num">X</span> · Колесо Фортуны<span class="val">поворот судьбы</span></figcaption></figure></a>
+    <a class="tarot-card" href="#arcana-11"><figure><img src="cards/justice.jpg" alt="XI. Справедливость — честный вес поступков" loading="lazy"><figcaption><span class="num">XI</span> · Справедливость<span class="val">честный вес</span></figcaption></figure></a>
+    <a class="tarot-card" href="#arcana-12"><figure><img src="cards/hanged_man.jpg" alt="XII. Повешенный — пауза и новый угол зрения" loading="lazy"><figcaption><span class="num">XII</span> · Повешенный<span class="val">новый угол зрения</span></figcaption></figure></a>
+    <a class="tarot-card" href="#arcana-13"><figure><img src="cards/death.jpg" alt="XIII. Смерть — завершение и обновление" loading="lazy"><figcaption><span class="num">XIII</span> · Смерть<span class="val">обновление</span></figcaption></figure></a>
+    <a class="tarot-card" href="#arcana-14"><figure><img src="cards/temperance.jpg" alt="XIV. Умеренность — мера и баланс" loading="lazy"><figcaption><span class="num">XIV</span> · Умеренность<span class="val">мера и баланс</span></figcaption></figure></a>
+    <a class="tarot-card" href="#arcana-15"><figure><img src="cards/devil.jpg" alt="XV. Дьявол — узы и соблазн, которые можно разорвать" loading="lazy"><figcaption><span class="num">XV</span> · Дьявол<span class="val">узы и соблазн</span></figcaption></figure></a>
+    <a class="tarot-card" href="#arcana-16"><figure><img src="cards/tower.jpg" alt="XVI. Башня — резкое освобождение от лишнего" loading="lazy"><figcaption><span class="num">XVI</span> · Башня<span class="val">освобождение</span></figcaption></figure></a>
+    <a class="tarot-card" href="#arcana-17"><figure><img src="cards/star.jpg" alt="XVII. Звезда — надежда и вдохновение" loading="lazy"><figcaption><span class="num">XVII</span> · Звезда<span class="val">надежда</span></figcaption></figure></a>
+    <a class="tarot-card" href="#arcana-18"><figure><img src="cards/moon.jpg" alt="XVIII. Луна — интуиция и тайна" loading="lazy"><figcaption><span class="num">XVIII</span> · Луна<span class="val">интуиция</span></figcaption></figure></a>
+    <a class="tarot-card" href="#arcana-19"><figure><img src="cards/sun.jpg" alt="XIX. Солнце — ясность и радость" loading="lazy"><figcaption><span class="num">XIX</span> · Солнце<span class="val">радость и ясность</span></figcaption></figure></a>
+    <a class="tarot-card" href="#arcana-20"><figure><img src="cards/judgement.jpg" alt="XX. Суд — зов и переоценка" loading="lazy"><figcaption><span class="num">XX</span> · Суд<span class="val">переоценка</span></figcaption></figure></a>
+    <a class="tarot-card" href="#arcana-21"><figure><img src="cards/world.jpg" alt="XXI. Мир — завершение цикла" loading="lazy"><figcaption><span class="num">XXI</span> · Мир<span class="val">завершение цикла</span></figcaption></figure></a>
+  </div>
+</section>
+
+<section class="wrap" id="order">
+  <h2>Получить расклад</h2>
+  <form class="form" id="order-form">
+    <label>Имя
+      <input id="name" type="text" placeholder="Как к вам обращаться">
+    </label>
+    <label>Email
+      <input id="email" type="email" placeholder="для ответа, если понадобится">
+    </label>
+    <label>Ваш вопрос
+      <textarea id="question" rows="3" placeholder="Сформулируйте вопрос к картам"></textarea>
+    </label>
+    <fieldset>
+      <legend>Тон ответа</legend>
+      <div class="tones">
+        <label><input type="radio" name="tone" value="мягкий" checked> 🌙 Мягкий</label>
+        <label><input type="radio" name="tone" value="жёсткая правда"> 🔥 Жёсткая правда</label>
+        <label><input type="radio" name="tone" value="психолог"> 🧠 Психолог</label>
+      </div>
+    </fieldset>
+    <label>Формат расклада
+      <select id="format">
+        <option value="three">Три карты — 299 ₽</option>
+        <option value="seven">Подкова (7 карт)</option>
+        <option value="ten">Кельтский крест (10 карт)</option>
+      </select>
+    </label>
+    <button id="order-btn" class="btn" type="submit">Получить расклад — 299 ₽</button>
+    <p class="center" style="color:var(--muted);font-size:13px">Разовая оплата — без подписок и автосписаний. Платите один раз.</p>
+    <p class="center" style="color:var(--muted);font-size:13px">Демо-версия: расклад генерирует локальный сервер агента. Если он не запущен — карты не лягут.</p>
+  </form>
+  <div id="spread-cards" class="spread-cards" hidden></div>
+  <div id="agent-result" class="agent-result" hidden></div>
+</section>
+
+<footer>
+  <p class="disclaimer">Расклады носят развлекательный и рекомендательный характер, не являются предсказанием судьбы и не заменяют консультацию врача, юриста или психолога.</p>
+  <p>© 2026 Таро-агент Фома</p>
+</footer>
+
+<script>
+  /* v29k: отправка расклада агенту + карты с переворотом */
+  (function () {
+    var SERVER_URL = "http://localhost:5000/api/spread"; /* шаг 3: заменить на адрес хостинга */
+    var form = document.getElementById('order-form');
+    var result = document.getElementById('agent-result');
+    var wrap = document.getElementById('spread-cards');
+    if (!form || !result) return;
+
+    /* ---------- словарь карт: имя → файл в папке cards/ ---------- */
+    var RANK = {'шут':'fool','маг':'magician','жрица':'high_priestess','верховная жрица':'high_priestess',
+      'императрица':'empress','император':'emperor','иерофант':'hierophant','жрец':'hierophant',
+      'влюблённые':'lovers','влюбленные':'lovers','колесница':'chariot','сила':'strength',
+      'отшельник':'hermit','колесо фортуны':'wheel_of_fortune','справедливость':'justice',
+      'повешенный':'hanged_man','смерть':'death','умеренность':'temperance','дьявол':'devil',
+      'башня':'tower','звезда':'star','луна':'moon','солнце':'sun','суд':'judgement','мир':'world'};
+    var RANK_NUM = {'туз':'ace','двойка':'two','тройка':'three','четвёрка':'four','пятерка':'five','пятёрка':'five',
+      'шестёрка':'six','семёрка':'seven','восьмёрка':'eight','девятка':'nine','десятка':'ten',
+      'паж':'page','рыцарь':'knight','королева':'queen','король':'king'};
+    var SUIT = {'жезлов':'wands','кубков':'cups','мечей':'swords','пентаклей':'pentacles'};
+    var SUIT_EMOJI = {'жезлов':'🔥','кубков':'🏺','мечей':'⚔️','пентаклей':'🪙'};
+    var POSITIONS = {
+      3:  ['Суть ситуации','Скрытый фактор','Вектор действий'],
+      7:  ['Прошлое','Настоящее','Препятствия','Окружение','Советы','Перспективы','Итог'],
+      10: ['Настоящее','Вызов','Корни','Прошлое','Возможное','Ближайшее будущее','Вы сами','Окружение','Надежды и страхи','Итог']
+    };
+
+    function norm(name){ return name.replace(/\s*\([^)]*\)/g, '').trim().toLowerCase(); }
+    function cardFile(name){
+      var clean = norm(name);
+      if (RANK[clean]) return 'cards/' + RANK[clean] + '.jpg';
+      var w = clean.split(/\s+/), rank = null, suit = null;
+      for (var i = 0; i < w.length; i++){
+        if (RANK_NUM[w[i]]) rank = RANK_NUM[w[i]];
+        if (SUIT[w[i]]) suit = SUIT[w[i]];
+      }
+      return (rank && suit) ? 'cards/' + rank + '_of_' + suit + '.jpg' : null;
+    }
+    function cardEmoji(name){
+      var clean = norm(name);
+      if (RANK[clean]) return '✨';
+      var w = clean.split(/\s+/);
+      for (var i = 0; i < w.length; i++) if (SUIT_EMOJI[w[i]]) return SUIT_EMOJI[w[i]];
+      return '🃏';
+    }
+    function isReversed(name){ return /перев/i.test(name); }
+
+    var ALL = [];
+    Object.keys(RANK).forEach(function (k){ ALL.push(k); });
+    Object.keys(RANK_NUM).forEach(function (r){
+      Object.keys(SUIT).forEach(function (s){ ALL.push(r + ' ' + s); });
+    });
+
+    /* вынимаем карты из текста расклада — без правок сервера */
+    function findCardsInText(text, limit){
+      var hits = [];
+      ALL.forEach(function (n){
+        var safe = n.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+        var re = new RegExp('(^|[^а-яё])' + safe + '([^а-яё]|$)', 'i');
+        var m = re.exec(text);
+        if (m) hits.push({ i: m.index + m[1].length, n: n });
+      });
+      hits.sort(function (a, b){ return a.i - b.i; });
+      var out = [], seen = {};
+      hits.forEach(function (h){
+        var w = h.n.split(' ');
+        var key = RANK[h.n] || (RANK_NUM[w[0]] + '_of_' + SUIT[w[1]]);
+        if (!seen[key] && out.length < limit){
+          seen[key] = 1;
+          out.push(text.substr(h.i, h.n.length));
+        }
+      });
+      return out;
+    }
+    function escapeHtml(s){
+      return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    }
+
+    /* ---------- отрисовка карт с переворотом ---------- */
+    function renderCards(cards, limit){
+      if (!wrap) return;
+      wrap.innerHTML = '';
+      if (!cards || !cards.length){ wrap.hidden = true; return; }
+      var pos = POSITIONS[limit] || POSITIONS[3];
+      wrap.hidden = false;
+      cards.forEach(function (name, i){
+        var rev = isReversed(name), file = cardFile(name);
+        var el = document.createElement('div');
+        el.className = 'tcard3d' + (rev ? ' reversed' : '');
+        var face;
+        if (file){
+          face = '<img src="' + file + '" alt="" onerror="this.style.display=\'none\';this.nextElementSibling.style.display=\'block\'">' +
+                 '<span class="card-emoji" style="display:none">' + cardEmoji(name) + '</span>';
+        } else {
+          face = '<span class="card-emoji">' + cardEmoji(name) + '</span>';
+        }
+        el.innerHTML =
+          '<div class="card-inner">' +
+            '<div class="card-face card-back"><span class="card-back-mark">✦</span><img src="cards/back.jpg" alt="" onerror="this.style.display=\'none\'"></div>' +
+            '<div class="card-face card-front">' +
+              (pos[i] ? '<span class="card-pos">' + escapeHtml(pos[i]) + '</span>' : '') + face +
+              '<span class="card-name">' + escapeHtml(name) + '</span>' +
+            '</div>' +
+          '</div>';
+        wrap.appendChild(el);
+        setTimeout(function(){ el.classList.add('flipped'); }, 350 + i * 550);
+      });
+    }
+
+    function show(text, isErr, cards, limit){
+      result.textContent = text;
+      result.classList.toggle('err', !!isErr);
+      result.hidden = false;
+      if (isErr){ if (wrap) wrap.hidden = true; }
+      else renderCards(cards, limit);
+      result.scrollIntoView({behavior: 'smooth', block: 'nearest'});
+    }
+    function spreadLimit(){
+      var sel = document.getElementById('format');
+      var t = sel && sel.options[sel.selectedIndex] ? sel.options[sel.selectedIndex].text : '';
+      return /кельт/i.test(t) ? 10 : (/подков/i.test(t) ? 7 : 3);
+    }
+
+    form.addEventListener('submit', function (e){
+      e.preventDefault();
+      var toneInput = form.querySelector('input[name="tone"]:checked');
+      var payload = {
+        name: form.querySelector('#name').value.trim(),
+        email: form.querySelector('#email').value.trim(),
+        question: form.querySelector('#question').value.trim(),
+        tone: toneInput ? toneInput.value : 'мягкий',
+        format: (document.getElementById('format') || {}).value || 'three'
+      };
+      if (!payload.question){ show('Сначала задайте вопрос — без него карты не разложить.', true); return; }
+      var btn = document.getElementById('order-btn');
+      var old = btn.textContent;
+      btn.disabled = true;
+      btn.textContent = 'Карты тасуются…';
+      result.hidden = true;
+      if (wrap){ wrap.hidden = true; wrap.innerHTML = ''; }
+      result.classList.remove('err');
+      fetch(SERVER_URL, {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify(payload)
+      })
+        .then(function (r){ if (!r.ok) throw new Error('сервер ответил ' + r.status); return r.json(); })
+        .then(function (d){
+          var limit = spreadLimit();
+          var answer = d.answer || 'Пустой ответ сервера.';
+          var cards = Array.isArray(d.cards) ? d.cards : findCardsInText(answer, limit);
+          show(answer, false, cards, limit);
+        })
+        .catch(function (err){
+          show('Карты пока молчат: сервер агента не отвечает (' + err.message + ').\nЗапустите сервер агента — и карты лягут здесь.', true);
+        })
+        .then(function (){ btn.disabled = false; btn.textContent = old; });
+    });
+  })();
+</script>
+</body>
+</html>
