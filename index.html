@@ -354,15 +354,15 @@ footer{border-top:1px solid rgba(217,180,91,.25);padding:26px 20px;text-align:ce
         <div>
           <label for="format">Формат расклада</label>
           <select id="format" name="format">
-            <option value="yesno">Да / нет — 199 ₽</option>
-        <option value="three" selected>Три карты — 249 ₽</option>
+            <option value="yesno" selected>Да / нет — 199 ₽</option>
+        <option value="three">Три карты — 249 ₽</option>
             <option value="cross5">Крест ситуации — 349 ₽</option>
             <option value="week">Неделя вперёд — 449 ₽</option>
             <option value="choice">Выбор пути — 599 ₽</option>
             <option value="year">Годовая карта — 999 ₽</option>
           </select>
         </div>
-        <button type="submit" class="btn btn-solid" id="order-btn">Получить расклад — 249 ₽</button>
+        <button type="submit" class="btn btn-solid" id="order-btn">Получить расклад — 199 ₽</button>
         <p class="form-note">Разовая оплата — без подписок и автосписаний. Платите один раз.</p>
         <p class="form-note">Демо-версия: расклад генерирует локальный сервер агента. Если он не запущен — карты не лягут.</p>
       </form>
@@ -400,7 +400,7 @@ footer{border-top:1px solid rgba(217,180,91,.25);padding:26px 20px;text-align:ce
     var button = document.getElementById('order-btn');
     if (!select || !button) return;
     function updatePrice() {
-      var text = select.options[select.selectedIndex].text; // например: "Кельтский крест — 699 ₽"
+      var text = select.options[select.selectedIndex].text; // например: "Да / нет — 199 ₽"
       var match = text.match(/(\d+)\s*₽/);
       if (match) {
         button.textContent = 'Получить расклад — ' + match[1] + ' ₽';
@@ -436,7 +436,8 @@ footer{border-top:1px solid rgba(217,180,91,.25);padding:26px 20px;text-align:ce
     });
   })();
 </script>
-/* v30b: отправка расклада агенту + карты с переворотом, форматы до 10 карт */
+<script>
+/* v30d: отправка расклада агенту + карты с переворотом; дефолт формата — Да / нет, 199 ₽ */
   (function () {
     var SERVER_URL = "http://localhost:5000/api/spread"; /* шаг 3: заменить на адрес хостинга */
     var form = document.querySelector('form.form');
