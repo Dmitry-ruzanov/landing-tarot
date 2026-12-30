@@ -75,7 +75,7 @@ h2{text-align:center;font-size:clamp(26px,4vw,36px);margin-bottom:10px;backgroun
 .tcard .tface{transform:rotateY(180deg);background:linear-gradient(170deg,#f4e9d8,#e4d3b8);border:2px solid var(--gold);color:#3a2410;padding:12px;box-shadow:0 6px 18px rgba(0,0,0,.45)}
 .tcard .tface .ic{font-size:34px}
 .tcard .tface .nm{font-weight:bold;color:#7a5a18;font-size:17px;text-align:center}
-.tcard .tface .ps{font-size:12px;color:#8a6a2e;text-align:center}.tcard .tface .ic-img{width:100%;height:128px;object-fit:cover;border-radius:8px;border:1px solid #c9a227}
+.tcard .tface .ps{font-size:12px;color:#8a6a2e;text-align:center}
 .tcard.is-open .tback{transform:rotateY(180deg)}
 .tcard.is-open .tface{transform:rotateY(0deg)}
 .tcard:hover .tback{border-color:var(--gold2)}
@@ -247,18 +247,18 @@ footer{border-top:1px solid rgba(217,180,91,.25);padding:26px 20px;text-align:ce
       <p class="sec-sub">Посмотрите, как выглядит готовый разбор: структура, названия карт, формулировки. Это демо — настоящий расклад агент составляет по вашему вопросу.</p>
       <div class="demo">
         <p class="demo-title">Демо-расклад на вопрос: «Стоит ли мне менять работу?». Нажмите на закрытую карту, чтобы открыть.</p>
-       <div class="cards-row">
+        <div class="cards-row">
           <button type="button" class="tcard is-open" data-card="sun" aria-label="Открыть карту">
             <span class="tback"></span>
-            <span class="tface"><img class="ic-img" src="cards/sun.jpg" alt="Солнце" loading="lazy"><span class="nm">Солнце</span><span class="ps">Суть ситуации</span></span>
+            <span class="tface"><span class="ic">☀️</span><span class="nm">Солнце</span><span class="ps">Суть ситуации</span></span>
           </button>
           <button type="button" class="tcard" data-card="moon" aria-label="Открыть карту">
             <span class="tback"></span>
-            <span class="tface"><img class="ic-img" src="cards/moon.jpg" alt="Луна" loading="lazy"><span class="nm">Луна</span><span class="ps">Скрытый фактор</span></span>
+            <span class="tface"><span class="ic">🌙</span><span class="nm">Луна</span><span class="ps">Скрытый фактор</span></span>
           </button>
           <button type="button" class="tcard" data-card="wheel" aria-label="Открыть карту">
             <span class="tback"></span>
-            <span class="tface"><img class="ic-img" src="cards/wheel_of_fortune.jpg" alt="Колесо Фортуны" loading="lazy"><span class="nm">Колесо Фортуны</span><span class="ps">Вектор действий</span></span>
+            <span class="tface"><span class="ic">☸️</span><span class="nm">Колесо Фортуны</span><span class="ps">Вектор действий</span></span>
           </button>
         </div>
         <div class="tinterp" id="interp"><b>Солнце · Суть ситуации.</b> Солнце — карта ясности: вы уже переросли текущую роль, и главная часть тревоги — не «смогу ли я», а «прав ли я, что хочу». Перемена здесь выглядит не побегом от проблем, а закономерным следующим шагом.</div>
@@ -424,6 +424,8 @@ footer{border-top:1px solid rgba(217,180,91,.25);padding:26px 20px;text-align:ce
     });
   })();
 </script>
+
+<script>
 /* v29j: отправка расклада агенту + карты с переворотом */
   (function () {
     var SERVER_URL = "http://localhost:5000/api/spread"; /* шаг 3: заменить на адрес хостинга */
