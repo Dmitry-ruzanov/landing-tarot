@@ -76,6 +76,13 @@ h2{text-align:center;font-size:clamp(26px,4vw,36px);margin-bottom:10px;backgroun
 .tcard .tface .ic{font-size:34px}
 .tcard .tface .nm{font-weight:bold;color:#7a5a18;font-size:17px;text-align:center}
 .tcard .tface .ps{font-size:12px;color:#8a6a2e;text-align:center}
+.tcard .tface .cimg,.tcard .tback .cimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:10px;z-index:1}
+.tcard .tback{background:none}
+.tcard .tback::after{display:none}
+.tcard .tface .ic{position:relative;z-index:2;display:none}
+.tcard .tface .nm{position:absolute;left:8px;right:8px;bottom:32px;z-index:2;font-weight:bold;color:#f4e9d8;font-size:15px;text-align:center;text-shadow:0 1px 4px #000;background:rgba(22,10,28,.62);border-radius:8px;padding:2px 4px}
+.tcard .tface .ps{position:absolute;left:8px;right:8px;bottom:8px;z-index:2;font-size:11px;color:#e8c76a;text-align:center;text-shadow:0 1px 3px #000;background:rgba(22,10,28,.62);border-radius:8px;padding:2px 4px}
+@media (max-width:560px){.tcard{width:118px;height:186px}.tcard .tface .nm{font-size:12px;bottom:28px}.tcard .tface .ps{font-size:10px}}
 .tcard.is-open .tback{transform:rotateY(180deg)}
 .tcard.is-open .tface{transform:rotateY(0deg)}
 .tcard:hover .tback{border-color:var(--gold2)}
@@ -233,8 +240,10 @@ footer{border-top:1px solid rgba(217,180,91,.25);padding:26px 20px;text-align:ce
       <h2>Форматы</h2>
       <div class="plans">
         <a class="plan" href="#order" data-plan="three" aria-label="Выбрать формат «Три карты» и перейти к заказу"><h3>Три карты</h3><div class="price">299 ₽</div><p>Суть ситуации, скрытый фактор и вектор действий. Быстрый взгляд на вопрос.</p></a>
-        <a class="plan" href="#order" data-plan="horseshoe" aria-label="Выбрать формат «Подкова» и перейти к заказу"><h3>Подкова</h3><div class="price">399 ₽</div><p>Семь позиций: прошлое, настоящее, препятствия, окружение, советы, перспективы и итог.</p></a>
-        <a class="plan" href="#order" data-plan="cross" aria-label="Выбрать формат «Кельтский крест» и перейти к заказу"><h3>Кельтский крест</h3><div class="price">699 ₽</div><p>Десять позиций. Глубокий разбор: корни ситуации, динамика и итог развития.</p></a>
+        <a class="plan" href="#order" data-plan="cross5" aria-label="Выбрать формат «Крест ситуации» и перейти к заказу"><h3>Крест ситуации</h3><div class="price">499 ₽</div><p>Пять позиций: суть, препятствие, что помогает, что мешает извне и итог. Рабочая лошадка для любого вопроса.</p></a>
+        <a class="plan" href="#order" data-plan="week" aria-label="Выбрать формат «Неделя вперёд» и перейти к заказу"><h3>Неделя вперёд</h3><div class="price">699 ₽</div><p>Семь позиций: карта на каждый день — от понедельника до выходных — и совет недели. Возвращаешься к раскладу каждый день.</p></a>
+        <a class="plan" href="#order" data-plan="choice" aria-label="Выбрать формат «Выбор пути» и перейти к заказу"><h3>Выбор пути</h3><div class="price">799 ₽</div><p>Восемь позиций: два пути в трёх картах — что получишь, чем рискуешь, что почувствуешь — и итог: ключ выбора.</p></a>
+        <a class="plan" href="#order" data-plan="year" aria-label="Выбрать формат «Годовая карта» и перейти к заказу"><h3>Годовая карта</h3><div class="price">999 ₽</div><p>Десять позиций: от корней ситуации до главного шанса, главного риска и итога года. Глубокий разбор.</p></a>
       </div>
     </div>
   
@@ -249,16 +258,16 @@ footer{border-top:1px solid rgba(217,180,91,.25);padding:26px 20px;text-align:ce
         <p class="demo-title">Демо-расклад на вопрос: «Стоит ли мне менять работу?». Нажмите на закрытую карту, чтобы открыть.</p>
         <div class="cards-row">
           <button type="button" class="tcard is-open" data-card="sun" aria-label="Открыть карту">
-            <span class="tback"></span>
-            <span class="tface"><span class="ic">☀️</span><span class="nm">Солнце</span><span class="ps">Суть ситуации</span></span>
+            <span class="tback"><img class="cimg" src="cards/back.jpg" alt="" onerror="this.style.display='none'"></span>
+            <span class="tface"><img class="cimg" src="cards/sun.jpg" alt="Солнце" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"><span class="ic" style="display:none">☀️</span><span class="nm">Солнце</span><span class="ps">Суть ситуации</span></span>
           </button>
           <button type="button" class="tcard" data-card="moon" aria-label="Открыть карту">
-            <span class="tback"></span>
-            <span class="tface"><span class="ic">🌙</span><span class="nm">Луна</span><span class="ps">Скрытый фактор</span></span>
+            <span class="tback"><img class="cimg" src="cards/back.jpg" alt="" onerror="this.style.display='none'"></span>
+            <span class="tface"><img class="cimg" src="cards/moon.jpg" alt="Луна" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"><span class="ic" style="display:none">🌙</span><span class="nm">Луна</span><span class="ps">Скрытый фактор</span></span>
           </button>
           <button type="button" class="tcard" data-card="wheel" aria-label="Открыть карту">
-            <span class="tback"></span>
-            <span class="tface"><span class="ic">☸️</span><span class="nm">Колесо Фортуны</span><span class="ps">Вектор действий</span></span>
+            <span class="tback"><img class="cimg" src="cards/back.jpg" alt="" onerror="this.style.display='none'"></span>
+            <span class="tface"><img class="cimg" src="cards/wheel_of_fortune.jpg" alt="Колесо Фортуны" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"><span class="ic" style="display:none">☸️</span><span class="nm">Колесо Фортуны</span><span class="ps">Вектор действий</span></span>
           </button>
         </div>
         <div class="tinterp" id="interp"><b>Солнце · Суть ситуации.</b> Солнце — карта ясности: вы уже переросли текущую роль, и главная часть тревоги — не «смогу ли я», а «прав ли я, что хочу». Перемена здесь выглядит не побегом от проблем, а закономерным следующим шагом.</div>
@@ -289,7 +298,7 @@ footer{border-top:1px solid rgba(217,180,91,.25);padding:26px 20px;text-align:ce
         <a class="tarot-card" href="#arcana-ii"><figure><img src="cards/high_priestess_magic.jpg" alt="II. Жрица" loading="lazy"><figcaption><span class="num">II</span> · Жрица<span class="val">я — Жрец своей жизни</span></figcaption></figure></a>
         <a class="tarot-card" href="#arcana-iii"><figure><img src="cards/empress_magic.jpg" alt="III. Императрица" loading="lazy"><figcaption><span class="num">III</span> · Императрица<span class="val">изобилие</span></figcaption></figure></a>
         <a class="tarot-card" href="#arcana-iv"><figure><img src="cards/emperor.jpg" alt="IV. Император" loading="lazy"><figcaption><span class="num">IV</span> · Император<span class="val">опора и порядок</span></figcaption></figure></a>
-        <a class="tarot-card" href="#arcana-v"><figure><img src="cards/hierophant_magic.jpg" alt="V. Иерофант" loading="lazy"><figcaption><span class="num">V</span> · Иерофант<span class="val">знание</span></figcaption></figure></a>
+        <a class="tarot-card" href="#arcana-v"><figure><img src="cards/ierophant.jpg" alt="V. Иерофант" loading="lazy"><figcaption><span class="num">V</span> · Иерофант<span class="val">знание</span></figcaption></figure></a>
         <a class="tarot-card" href="#arcana-vi"><figure><img src="cards/lovers.jpg" alt="VI. Влюблённые" loading="lazy"><figcaption><span class="num">VI</span> · Влюблённые<span class="val">выбор сердца</span></figcaption></figure></a>
         <a class="tarot-card" href="#arcana-vii"><figure><img src="cards/chariot.jpg" alt="VII. Колесница" loading="lazy"><figcaption><span class="num">VII</span> · Колесница<span class="val">движение к победе</span></figcaption></figure></a>
         <a class="tarot-card" href="#arcana-viii"><figure><img src="cards/strength.jpg" alt="VIII. Сила" loading="lazy"><figcaption><span class="num">VIII</span> · Сила<span class="val">внутренняя сила</span></figcaption></figure></a>
@@ -346,8 +355,10 @@ footer{border-top:1px solid rgba(217,180,91,.25);padding:26px 20px;text-align:ce
           <label for="format">Формат расклада</label>
           <select id="format" name="format">
             <option value="three" selected>Три карты — 299 ₽</option>
-            <option value="horseshoe">Подкова — 399 ₽</option>
-            <option value="cross">Кельтский крест — 699 ₽</option>
+            <option value="cross5">Крест ситуации — 499 ₽</option>
+            <option value="week">Неделя вперёд — 699 ₽</option>
+            <option value="choice">Выбор пути — 799 ₽</option>
+            <option value="year">Годовая карта — 999 ₽</option>
           </select>
         </div>
         <button type="submit" class="btn btn-solid" id="order-btn">Получить расклад — 299 ₽</button>
@@ -424,9 +435,7 @@ footer{border-top:1px solid rgba(217,180,91,.25);padding:26px 20px;text-align:ce
     });
   })();
 </script>
-
-<script>
-/* v29j: отправка расклада агенту + карты с переворотом */
+/* v30a: отправка расклада агенту + карты с переворотом, форматы до 10 карт */
   (function () {
     var SERVER_URL = "http://localhost:5000/api/spread"; /* шаг 3: заменить на адрес хостинга */
     var form = document.querySelector('form.form');
@@ -448,20 +457,34 @@ footer{border-top:1px solid rgba(217,180,91,.25);padding:26px 20px;text-align:ce
     var SUIT_EMOJI = {'жезлов':'🔥','кубков':'🏺','мечей':'⚔️','пентаклей':'🪙'};
     var POSITIONS = {
       3:  ['Суть ситуации','Скрытый фактор','Вектор действий'],
-      7:  ['Прошлое','Настоящее','Препятствия','Окружение','Советы','Перспективы','Итог'],
-      10: ['Настоящее','Вызов','Корни','Прошлое','Возможное','Ближайшее будущее','Вы сами','Окружение','Надежды и страхи','Итог']
+      5:  ['Суть ситуации','Препятствие','Что помогает','Что мешает извне','Итог'],
+      7:  ['Понедельник','Вторник','Среда','Четверг','Пятница','Выходные','Совет недели'],
+      8:  ['Ситуация','Путь А — что получишь','Путь А — чем рискуешь','Путь А — что почувствуешь','Путь Б — что получишь','Путь Б — чем рискуешь','Путь Б — что почувствуешь','Итог — ключ выбора'],
+      10: ['Корни ситуации','Настоящее','Скрытые силы','Ближайший месяц','Квартал','Главный шанс','Главный риск','Что отпустить','Что взять с собой','Итог года']
     };
 
     function norm(name){ return name.replace(/\s*\([^)]*\)/g, '').trim().toLowerCase(); }
+    /* файлы, чьё имя на диске отличается от каноничного: карта → реальное имя файла */
+    var FILE_OVERRIDES = {
+      'hierophant': 'ierophant.jpg',
+      'seven_of_pentacles': 'seven_of_pentacles.png',
+      'seven_of_swords': 'seven_of_swords.png',
+      'seven_of_wands': 'seven_of_wands.png'
+    };
     function cardFile(name){
-      var clean = norm(name);
-      if (RANK[clean]) return 'cards/' + RANK[clean] + '.jpg';
-      var w = clean.split(/\s+/), rank = null, suit = null;
-      for (var i = 0; i < w.length; i++){
-        if (RANK_NUM[w[i]]) rank = RANK_NUM[w[i]];
-        if (SUIT[w[i]]) suit = SUIT[w[i]];
+      var clean = norm(name), base = null;
+      if (RANK[clean]){
+        base = RANK[clean];
+      } else {
+        var w = clean.split(/\s+/), rank = null, suit = null;
+        for (var i = 0; i < w.length; i++){
+          if (RANK_NUM[w[i]]) rank = RANK_NUM[w[i]];
+          if (SUIT[w[i]]) suit = SUIT[w[i]];
+        }
+        if (rank && suit) base = rank + '_of_' + suit;
       }
-      return (rank && suit) ? 'cards/' + rank + '_of_' + suit + '.jpg' : null;
+      if (!base) return null;
+      return 'cards/' + (FILE_OVERRIDES[base] || base + '.jpg');
     }
     function cardEmoji(name){
       var clean = norm(name);
@@ -516,7 +539,7 @@ footer{border-top:1px solid rgba(217,180,91,.25);padding:26px 20px;text-align:ce
         el.className = 'tcard3d' + (rev ? ' reversed' : '');
         var face;
         if (file){
-          face = '<img src="' + file + '" alt="" onerror="this.style.display=\'none\';this.nextElementSibling.style.display=\'block\'">' +
+          face = '<img src="' + file + '" alt="" onerror="this.style.display=&#39;none&#39;;this.nextElementSibling.style.display=&#39;block&#39;">' +
                  '<span class="card-emoji" style="display:none">' + cardEmoji(name) + '</span>';
         } else {
           face = '<span class="card-emoji">' + cardEmoji(name) + '</span>';
@@ -544,8 +567,8 @@ footer{border-top:1px solid rgba(217,180,91,.25);padding:26px 20px;text-align:ce
     }
     function spreadLimit(){
       var sel = document.getElementById('format');
-      var t = sel && sel.options[sel.selectedIndex] ? sel.options[sel.selectedIndex].text : '';
-      return /кельт/i.test(t) ? 10 : (/подков/i.test(t) ? 7 : 3);
+      var v = sel ? sel.value : 'three';
+      return { three: 3, cross5: 5, week: 7, choice: 8, year: 10 }[v] || 3;
     }
 
     form.addEventListener('submit', function (e){
