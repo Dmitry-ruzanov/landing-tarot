@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-Таро-агент Фома — сервер версии 30a
+Таро-агент Фома — сервер версии 30b
 Локальный сервер для лендинга. Читает ключ из .env, получает токен GigaChat,
 автоматически подбирает модель и рисует расклад.
 Запуск: python agent_server.py  (окно cmd не закрывать!)
@@ -21,7 +21,7 @@ from flask import Flask, jsonify, request, send_from_directory
 # ----------------------------------------------------------------------------
 # НАСТРОЙКИ
 # ----------------------------------------------------------------------------
-SERVER_VERSION = "30a"
+SERVER_VERSION = "30b"
 PORT = 5000
 
 # Эндпоинты GigaChat (актуальные)
@@ -72,10 +72,16 @@ TONES = {
 # ФОРМАТЫ РАСКЛАДОВ: значение из формы → (название, число карт, позиции)
 # ----------------------------------------------------------------------------
 FORMATS = {
+    "yesno": (
+        "Да / нет",
+        4,
+        ["Первый аргумент «за»", "Второй аргумент «за»", "Аргумент «против»",
+         "Вектор ответа"],
+    ),
     "three": (
         "Три карты",
         3,
-        ["Прошлое/основа", "Настоящее", "Исход"],
+        ["Суть ситуации", "Скрытый фактор", "Вектор действий"],
     ),
     "cross5": (
         "Крест ситуации",
@@ -102,6 +108,15 @@ FORMATS = {
         ["Корни ситуации", "Настоящее", "Скрытые силы", "Ближайший месяц",
          "Квартал", "Главный шанс", "Главный риск", "Что отпустить",
          "Что взять с собой", "Итог года"],
+    ),
+}
+
+# Особые инструкции к отдельным форматам (добавляются в промт)
+FORMAT_NOTES = {
+    "yesno": (
+        "Это расклад «Да / нет». Не давай однозначного «да» или «нет»: разложи вес "
+        "аргументов «за» и «против» по картам, а в итоговом векторе покажи, куда "
+        "качнулся ответ, и что с этим делать."
     ),
 }
 
@@ -348,15 +363,19 @@ SYSTEM_PROMPT = (
 )
 
 
-def build_user_prompt(question, cards, tone, format_name, positions):
+def build_user_prompt(question, cards, tone, format_name, positions, format_key=None):
     tone_desc = TONES.get(tone, TONES["мягкий"])
     pos_list = "\n".join(
         f"{i}. {pos} — {card}" for i, (pos, card) in enumerate(zip(positions, cards), 1)
     )
+    note = ""
+    if format_key and format_key in FORMAT_NOTES:
+        note = "\nВажно: " + FORMAT_NOTES[format_key] + "\n"
     return (
         f"Вопрос клиента: {question}\n"
         f"Формат расклада: {format_name}, {len(cards)} карт.\n"
         f"Выпали карты по позициям:\n{pos_list}\n"
+        f"{note}"
         f"Тон ответа: {tone_desc}. Дай расклад."
     )
 
@@ -399,7 +418,8 @@ def spread():
         if tone == "жесткая правда":
             tone = "жесткая правда"
         fmt = (data.get("format") or "three").strip().lower()
-        fmt_name, n_cards, positions = FORMATS.get(fmt, FORMATS["three"])
+        fmt_key = fmt if fmt in FORMATS else "three"
+        fmt_name, n_cards, positions = FORMATS[fmt_key]
         cards = []
         used = set()
         while len(cards) < n_cards:
@@ -410,7 +430,10 @@ def spread():
             reversed_ = random.random() < 0.35
             cards.append(card + (" (перевёрнутая)" if reversed_ else ""))
         print(f"[spread] формат={fmt} ({fmt_name}, {n_cards} карт) тон={tone} карты={cards}")
-        answer = ask_model(SYSTEM_PROMPT, build_user_prompt(question, cards, tone, fmt_name, positions))
+        answer = ask_model(
+            SYSTEM_PROMPT,
+            build_user_prompt(question, cards, tone, fmt_name, positions, fmt_key),
+        )
         return jsonify({"cards": cards, "tone": tone, "answer": answer})
     except Exception as e:
         msg = str(e)

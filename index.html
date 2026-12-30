@@ -239,10 +239,10 @@ footer{border-top:1px solid rgba(217,180,91,.25);padding:26px 20px;text-align:ce
     <div class="wrap">
       <h2>Форматы</h2>
       <div class="plans">
-        <a class="plan" href="#order" data-plan="three" aria-label="Выбрать формат «Три карты» и перейти к заказу"><h3>Три карты</h3><div class="price">299 ₽</div><p>Суть ситуации, скрытый фактор и вектор действий. Быстрый взгляд на вопрос.</p></a>
-        <a class="plan" href="#order" data-plan="cross5" aria-label="Выбрать формат «Крест ситуации» и перейти к заказу"><h3>Крест ситуации</h3><div class="price">499 ₽</div><p>Пять позиций: суть, препятствие, что помогает, что мешает извне и итог. Рабочая лошадка для любого вопроса.</p></a>
-        <a class="plan" href="#order" data-plan="week" aria-label="Выбрать формат «Неделя вперёд» и перейти к заказу"><h3>Неделя вперёд</h3><div class="price">699 ₽</div><p>Семь позиций: карта на каждый день — от понедельника до выходных — и совет недели. Возвращаешься к раскладу каждый день.</p></a>
-        <a class="plan" href="#order" data-plan="choice" aria-label="Выбрать формат «Выбор пути» и перейти к заказу"><h3>Выбор пути</h3><div class="price">799 ₽</div><p>Восемь позиций: два пути в трёх картах — что получишь, чем рискуешь, что почувствуешь — и итог: ключ выбора.</p></a>
+        <a class="plan" href="#order" data-plan="yesno" aria-label="Выбрать формат «Да / нет» и перейти к заказу"><h3>Да / нет</h3><div class="price">199 ₽</div><p>Четыре позиции: два аргумента «за», аргумент «против» и вектор — куда качнулся ответ. Самый быстрый формат.</p></a><a class="plan" href="#order" data-plan="three" aria-label="Выбрать формат «Три карты» и перейти к заказу"><h3>Три карты</h3><div class="price">249 ₽</div><p>Суть ситуации, скрытый фактор и вектор действий. Быстрый взгляд на вопрос.</p></a>
+        <a class="plan" href="#order" data-plan="cross5" aria-label="Выбрать формат «Крест ситуации» и перейти к заказу"><h3>Крест ситуации</h3><div class="price">349 ₽</div><p>Пять позиций: суть, препятствие, что помогает, что мешает извне и итог. Рабочая лошадка для любого вопроса.</p></a>
+        <a class="plan" href="#order" data-plan="week" aria-label="Выбрать формат «Неделя вперёд» и перейти к заказу"><h3>Неделя вперёд</h3><div class="price">449 ₽</div><p>Семь позиций: карта на каждый день — от понедельника до выходных — и совет недели. Возвращаешься к раскладу каждый день.</p></a>
+        <a class="plan" href="#order" data-plan="choice" aria-label="Выбрать формат «Выбор пути» и перейти к заказу"><h3>Выбор пути</h3><div class="price">599 ₽</div><p>Восемь позиций: два пути в трёх картах — что получишь, чем рискуешь, что почувствуешь — и итог: ключ выбора.</p></a>
         <a class="plan" href="#order" data-plan="year" aria-label="Выбрать формат «Годовая карта» и перейти к заказу"><h3>Годовая карта</h3><div class="price">999 ₽</div><p>Десять позиций: от корней ситуации до главного шанса, главного риска и итога года. Глубокий разбор.</p></a>
       </div>
     </div>
@@ -354,14 +354,15 @@ footer{border-top:1px solid rgba(217,180,91,.25);padding:26px 20px;text-align:ce
         <div>
           <label for="format">Формат расклада</label>
           <select id="format" name="format">
-            <option value="three" selected>Три карты — 299 ₽</option>
-            <option value="cross5">Крест ситуации — 499 ₽</option>
-            <option value="week">Неделя вперёд — 699 ₽</option>
-            <option value="choice">Выбор пути — 799 ₽</option>
+            <option value="yesno">Да / нет — 199 ₽</option>
+        <option value="three" selected>Три карты — 249 ₽</option>
+            <option value="cross5">Крест ситуации — 349 ₽</option>
+            <option value="week">Неделя вперёд — 449 ₽</option>
+            <option value="choice">Выбор пути — 599 ₽</option>
             <option value="year">Годовая карта — 999 ₽</option>
           </select>
         </div>
-        <button type="submit" class="btn btn-solid" id="order-btn">Получить расклад — 299 ₽</button>
+        <button type="submit" class="btn btn-solid" id="order-btn">Получить расклад — 249 ₽</button>
         <p class="form-note">Разовая оплата — без подписок и автосписаний. Платите один раз.</p>
         <p class="form-note">Демо-версия: расклад генерирует локальный сервер агента. Если он не запущен — карты не лягут.</p>
       </form>
@@ -435,7 +436,7 @@ footer{border-top:1px solid rgba(217,180,91,.25);padding:26px 20px;text-align:ce
     });
   })();
 </script>
-/* v30a: отправка расклада агенту + карты с переворотом, форматы до 10 карт */
+/* v30b: отправка расклада агенту + карты с переворотом, форматы до 10 карт */
   (function () {
     var SERVER_URL = "http://localhost:5000/api/spread"; /* шаг 3: заменить на адрес хостинга */
     var form = document.querySelector('form.form');
@@ -456,6 +457,7 @@ footer{border-top:1px solid rgba(217,180,91,.25);padding:26px 20px;text-align:ce
     var SUIT = {'жезлов':'wands','кубков':'cups','мечей':'swords','пентаклей':'pentacles'};
     var SUIT_EMOJI = {'жезлов':'🔥','кубков':'🏺','мечей':'⚔️','пентаклей':'🪙'};
     var POSITIONS = {
+      4:  ['Первый аргумент «за»','Второй аргумент «за»','Аргумент «против»','Вектор ответа'],
       3:  ['Суть ситуации','Скрытый фактор','Вектор действий'],
       5:  ['Суть ситуации','Препятствие','Что помогает','Что мешает извне','Итог'],
       7:  ['Понедельник','Вторник','Среда','Четверг','Пятница','Выходные','Совет недели'],
@@ -568,7 +570,7 @@ footer{border-top:1px solid rgba(217,180,91,.25);padding:26px 20px;text-align:ce
     function spreadLimit(){
       var sel = document.getElementById('format');
       var v = sel ? sel.value : 'three';
-      return { three: 3, cross5: 5, week: 7, choice: 8, year: 10 }[v] || 3;
+      return { yesno: 4, three: 3, cross5: 5, week: 7, choice: 8, year: 10 }[v] || 3;
     }
 
     form.addEventListener('submit', function (e){
