@@ -179,6 +179,117 @@ footer{border-top:1px solid rgba(217,180,91,.25);padding:26px 20px;text-align:ce
 </script>
 <noscript><div><img src="https://mc.yandex.ru/watch/115421520" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
 <!-- /Yandex.Metrika counter -->
+<meta charset="utf-8">
+<!-- ================================================= -->
+<!-- КАРУСЕЛЬ СТАРШЕГО АРКАНА — вставить целиком ПЕРЕД </head> -->
+<!-- Больше ничего менять не нужно: скрипт сам найдёт блок   -->
+<!-- «Старший аркан — 22 карты», превратит его в карусель    -->
+<!-- со свайпом, а старую сетку скроет. Если что-то не найдёт -->
+<!-- — просто ничего не сделает, страница останется как была. -->
+<!-- ================================================= -->
+<style>
+  .tarot-carousel {
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: thin;
+    padding: 4px 0 14px;
+  }
+  .tarot-carousel-track {
+    display: flex;
+    gap: 14px;
+    padding: 8px 18px;
+    width: max-content;
+  }
+  .tarot-carousel .tarot-card {
+    flex: 0 0 auto;
+    width: 140px;
+    scroll-snap-align: center;
+    text-align: center;
+  }
+  .tarot-carousel .tarot-card img {
+    width: 100%;
+    display: block;
+    border-radius: 10px;
+    border: 1px solid rgba(212, 175, 55, .45);
+    box-shadow: 0 4px 14px rgba(0, 0, 0, .5);
+  }
+  .tarot-carousel .tarot-card-name {
+    color: #d4af35;
+    font-size: 12px;
+    line-height: 1.4;
+    margin-top: 6px;
+  }
+  @media (min-width: 768px) {
+    .tarot-carousel .tarot-card { width: 170px; }
+  }
+</style>
+<script>
+(function () {
+  function build() {
+    try {
+      var head = null;
+      var heads = document.querySelectorAll('h1, h2, h3, h4');
+      for (var i = 0; i < heads.length; i++) {
+        if (heads[i].textContent.indexOf('Старший аркан') !== -1) { head = heads[i]; break; }
+      }
+      if (!head) return;
+
+      var nodes = [], el = head.nextElementSibling;
+      while (el) {
+        if (/^H[1-4]$/.test(el.tagName) && nodes.length) break;
+        nodes.push(el);
+        el = el.nextElementSibling;
+      }
+      if (!nodes.length) return;
+
+      var imgs = [];
+      for (var n = 0; n < nodes.length; n++) {
+        var list = nodes[n].querySelectorAll('img');
+        for (var k = 0; k < list.length; k++) imgs.push(list[k]);
+      }
+      if (imgs.length < 10) return;
+
+      var carousel = document.createElement('div');
+      carousel.className = 'tarot-carousel';
+      var track = document.createElement('div');
+      track.className = 'tarot-carousel-track';
+
+      for (var m = 0; m < imgs.length; m++) {
+        var src = imgs[m];
+        var card = document.createElement('div');
+        card.className = 'tarot-card';
+        var img = src.cloneNode(false);
+        img.removeAttribute('width');
+        img.removeAttribute('height');
+        img.setAttribute('loading', 'lazy');
+        var cap = (img.alt || '').replace(/\s+/g, ' ').trim();
+        if (!cap) {
+          var p = src.parentElement;
+          if (p) cap = (p.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 60);
+        }
+        card.appendChild(img);
+        if (cap) {
+          var name = document.createElement('div');
+          name.className = 'tarot-card-name';
+          name.textContent = cap;
+          card.appendChild(name);
+        }
+        track.appendChild(card);
+      }
+
+      carousel.appendChild(track);
+      head.parentNode.insertBefore(carousel, nodes[0]);
+      for (var h = 0; h < nodes.length; h++) nodes[h].style.display = 'none';
+    } catch (e) { /* страница остаётся как была */ }
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', build);
+  } else {
+    build();
+  }
+})();
+</script>
 </head>
 <body>
 
